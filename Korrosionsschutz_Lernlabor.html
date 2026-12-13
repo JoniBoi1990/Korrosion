@@ -1,0 +1,2931 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Korrosionsschutz — Vom Lokalelement zur Schutzstrategie (Chemie Leistungsfach)</title>
+  <style>
+    :root {
+      --bg: #FAFAFA;
+      --surface: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --line: #E2E8F0;
+      --line-strong: #CBD5E1;
+      --metal: #475569;
+      --rust: #C2410C;
+      --rust-soft: #FFF7ED;
+      --rust-border: #FDBA74;
+      --teal: #0F766E;
+      --teal-soft: #F0FDFA;
+      --teal-border: #5EEAD4;
+      --electron: #0284C7;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background-color: #CCFBF1;
+      color: #0F172A;
+    }
+
+    /* Fixierte Kopfzeile & Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: rgba(250, 250, 250, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 24px;
+      }
+    }
+
+    .header-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0 6px;
+    }
+
+    .header-brand {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 12px;
+      min-width: 0;
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--teal);
+      white-space: nowrap;
+    }
+
+    .site-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: #0F172A;
+    }
+
+    @media (min-width: 640px) {
+      .site-title {
+        font-size: 16px;
+      }
+    }
+
+    .header-meta {
+      display: none;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    @media (min-width: 768px) {
+      .header-meta {
+        display: inline;
+      }
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      overflow-x: auto;
+      white-space: nowrap;
+      font-size: 12.5px;
+      color: var(--muted);
+      scrollbar-width: none;
+    }
+
+    .nav-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-sep {
+      color: var(--line-strong);
+      user-select: none;
+    }
+
+    .nav-group-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #94A3B8;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-link {
+      color: inherit;
+      text-decoration: none;
+      padding: 7px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 150ms ease, border-color 150ms ease;
+    }
+
+    .nav-link:hover {
+      color: #0F172A;
+    }
+
+    .nav-link.active {
+      color: var(--teal);
+      border-bottom-color: var(--teal);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      height: 2px;
+      width: 100%;
+      background-color: var(--line);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 12.5%;
+      background-color: var(--teal);
+      transition: width 160ms ease;
+    }
+
+    /* Hauptbereich */
+    .main-wrap {
+      padding-top: 24px;
+      padding-bottom: 72px;
+    }
+
+    .scrolly-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (min-width: 768px) {
+      .scrolly-grid {
+        grid-template-columns: 5fr 7fr;
+        gap: 44px;
+      }
+    }
+
+    /* Fixierte Teilchen-Bühne */
+    .stage-panel {
+      position: sticky;
+      top: 78px;
+      z-index: 20;
+      background-color: var(--bg);
+      padding: 8px 0 12px;
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    @media (min-width: 768px) {
+      .stage-panel {
+        order: 2;
+        top: 96px;
+        padding: 0;
+        border-bottom: none;
+        box-shadow: none;
+      }
+    }
+
+    .stage-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stage-heading-wrap {
+      min-width: 0;
+      flex: 1 1 220px;
+    }
+
+    .stage-kicker {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .stage-title {
+      margin: 2px 0 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.3;
+      transition: color 350ms ease;
+    }
+
+    @media (min-width: 640px) {
+      .stage-title {
+        font-size: 18px;
+      }
+    }
+
+    .stage-title.flash {
+      color: var(--teal);
+    }
+
+    .stage-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--teal-border);
+      background-color: var(--teal-soft);
+      color: var(--teal);
+      white-space: nowrap;
+    }
+
+    .status-pill.rust {
+      border-color: var(--rust-border);
+      background-color: var(--rust-soft);
+      color: var(--rust);
+    }
+
+    .mini-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 5px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+    }
+
+    .mini-btn:hover {
+      color: #0F172A;
+      border-color: #94A3B8;
+    }
+
+    .mini-btn[aria-pressed="true"] {
+      background-color: #1E293B;
+      border-color: #1E293B;
+      color: #FFFFFF;
+    }
+
+    .canvas-wrap {
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    #particle-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 205px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 768px) {
+      #particle-canvas {
+        width: auto;
+        max-width: 100%;
+        max-height: calc(100vh - 290px);
+      }
+    }
+
+    .stage-foot {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .legend-row {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 18px;
+      font-size: 12px;
+      color: var(--muted);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    @media (min-width: 640px) {
+      .legend-row {
+        display: flex;
+      }
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .eq-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px 16px;
+    }
+
+    @media (min-width: 640px) {
+      .eq-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .eq-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .eq-formula {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      color: #0F172A;
+      margin-top: 2px;
+      line-height: 1.45;
+    }
+
+    .eq-note {
+      display: none;
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    @media (min-width: 640px) {
+      .eq-note {
+        display: block;
+      }
+    }
+
+    /* Linke Erzählspalte */
+    .story-col {
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+      padding-top: 4px;
+    }
+
+    @media (min-width: 768px) {
+      .story-col {
+        order: 1;
+        gap: 112px;
+        padding-bottom: 30vh;
+      }
+    }
+
+    .chapter {
+      scroll-margin-top: 24rem;
+      border-left: 2px solid transparent;
+      padding-left: 16px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+      transition: border-color 220ms ease, opacity 240ms ease;
+    }
+
+    @media (min-width: 768px) {
+      .chapter {
+        scroll-margin-top: 7rem;
+        opacity: 0.55;
+      }
+      .chapter:hover {
+        opacity: 0.88;
+      }
+      .chapter.is-active {
+        opacity: 1;
+      }
+    }
+
+    .chapter.is-active {
+      border-left-color: var(--teal);
+    }
+
+    .chapter:last-child {
+      border-bottom: none;
+      padding-bottom: 8px;
+    }
+
+    .chap-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .chap-kicker.teal {
+      color: var(--teal);
+    }
+
+    .chap-title {
+      margin: 6px 0 12px;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      color: #0F172A;
+    }
+
+    .chap-text {
+      margin: 0 0 12px;
+      font-size: 15px;
+      color: #334155;
+      line-height: 1.65;
+    }
+
+    .strategy-list {
+      margin: 12px 0 0;
+      padding-left: 16px;
+      border-left: 2px solid var(--line-strong);
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      color: #334155;
+    }
+
+    .potential-strip {
+      margin: 12px 0;
+      padding: 8px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      color: #475569;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+    }
+
+    .controls-block {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .controls-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .seg-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .seg-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .toggle-btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background-color: var(--surface);
+      color: #334155;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .toggle-btn:hover {
+      background-color: #F1F5F9;
+    }
+
+    .toggle-btn[aria-pressed="true"] {
+      background-color: #1E293B;
+      border-color: #1E293B;
+      color: #FFFFFF;
+    }
+
+    .toggle-btn[aria-pressed="true"].accent-teal {
+      background-color: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+    }
+
+    .toggle-btn[aria-pressed="true"].accent-rust {
+      background-color: var(--rust);
+      border-color: var(--rust);
+      color: #FFFFFF;
+    }
+
+    .single-toggle {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background-color: var(--surface);
+      color: #334155;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .single-toggle[aria-pressed="true"].accent-rust {
+      background-color: var(--rust);
+      border-color: var(--rust);
+      color: #FFFFFF;
+    }
+
+    /* Vollbreite Abschnitte unten (Vergleich + Transfer-Check) */
+    .full-section {
+      margin-top: 64px;
+      padding-top: 36px;
+      border-top: 1px solid var(--line-strong);
+      scroll-margin-top: 6.5rem;
+    }
+
+    .section-head {
+      margin-bottom: 20px;
+      max-width: 720px;
+    }
+
+    .section-title {
+      margin: 4px 0 8px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    .section-sub {
+      margin: 0;
+      font-size: 14.5px;
+      color: #475569;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table.compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13.5px;
+    }
+
+    table.compare-table thead th {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      padding: 10px 12px 10px 0;
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    table.compare-table tbody td {
+      padding: 12px 12px 12px 0;
+      border-bottom: 1px solid var(--line);
+      color: #334155;
+      vertical-align: top;
+    }
+
+    .tag-rust { color: var(--rust); font-weight: 500; }
+    .tag-teal { color: var(--teal); font-weight: 500; }
+
+    /* Transfer-Check */
+    .quiz-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .quiz-list {
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .quiz-item {
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .quiz-item:first-child {
+      border-top: none;
+    }
+
+    .quiz-q {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #0F172A;
+    }
+
+    .quiz-context {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      color: #475569;
+    }
+
+    .quiz-opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 13px;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background-color: var(--surface);
+      color: #1E293B;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+    }
+
+    .quiz-opt:hover {
+      background-color: #F1F5F9;
+    }
+
+    .quiz-opt.is-right {
+      border-color: var(--teal);
+      background-color: var(--teal-soft);
+      color: var(--teal);
+      font-weight: 600;
+    }
+
+    .quiz-opt.is-wrong {
+      border-color: var(--rust);
+      background-color: var(--rust-soft);
+      color: var(--rust);
+      font-weight: 600;
+    }
+
+    .quiz-feedback {
+      margin: 10px 0 0;
+      font-size: 13px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .quiz-feedback.ok {
+      color: var(--teal);
+    }
+
+    .quiz-feedback.err {
+      color: var(--rust);
+    }
+
+    .reset-link {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--teal);
+      cursor: pointer;
+    }
+
+    .reset-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fixierte, schlanke Kopfzeile -->
+  <header id="site-header" class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="header-brand">
+          <span class="kicker">Kursstufe Chemie · Leistungsfach</span>
+          <h1 class="site-title">Korrosionsschutz — Vom Lokalelement zur Schutzstrategie</h1>
+        </div>
+        <span class="header-meta">Passiver &amp; aktiver Schutz</span>
+      </div>
+      <nav aria-label="Kapitelnavigation" class="nav-bar">
+        <a href="#kap-1" data-chapter="1" class="nav-link active">1. Korrosion</a>
+        <span class="nav-sep" aria-hidden="true">|</span>
+        <span class="nav-group-label">Passiv</span>
+        <a href="#kap-2" data-chapter="2" class="nav-link">2. Lack</a>
+        <a href="#kap-3" data-chapter="3" class="nav-link">3. Passivierung</a>
+        <span class="nav-sep" aria-hidden="true">|</span>
+        <a href="#kap-4" data-chapter="4" class="nav-link">4. Weißblech vs. Zink</a>
+        <span class="nav-sep" aria-hidden="true">|</span>
+        <span class="nav-group-label">Aktiv</span>
+        <a href="#kap-5" data-chapter="5" class="nav-link">5. Opferanode</a>
+        <a href="#kap-6" data-chapter="6" class="nav-link">6. Fremdstrom</a>
+        <span class="nav-sep" aria-hidden="true">|</span>
+        <a href="#kap-7" data-chapter="7" class="nav-link">7. Vergleich</a>
+        <a href="#kap-8" data-chapter="8" class="nav-link">8. Check</a>
+      </nav>
+    </div>
+    <div class="progress-track">
+      <div id="scroll-progress" class="progress-fill"></div>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <div class="scrolly-grid">
+
+      <!-- Rechte Teilchen-Bühne (auf schmalen Screens oben sticky, ab 768px rechts fixiert) -->
+      <aside id="stage-panel" class="stage-panel">
+        <div class="stage-head">
+          <div class="stage-heading-wrap">
+            <span id="stage-kicker" class="stage-kicker">Station 1 · Ausgangslage</span>
+            <h2 id="stage-title" class="stage-title">Sauerstoffkorrosion am ungeschützten Eisen</h2>
+          </div>
+          <div class="stage-actions">
+            <span id="stage-status" class="status-pill rust">Korrosion aktiv</span>
+            <button id="slow-btn" type="button" class="mini-btn" aria-pressed="false" title="Bewegung auf 40 % verlangsamen">Zeitlupe</button>
+            <button id="pause-btn" type="button" class="mini-btn" aria-pressed="false">Pause</button>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="particle-canvas" aria-label="Animierte Teilchenebene zu Korrosion und Korrosionsschutz"></canvas>
+        </div>
+
+        <div class="stage-foot">
+          <div class="legend-row">
+            <span class="legend-item"><span class="dot" style="background:#475569"></span><span>Metallgitter (Fe, Zn, Mg)</span></span>
+            <span class="legend-item"><span class="dot" style="background:#C2410C"></span><span>Oxidation / Rost (Fe<sup>2+</sup>, FeO(OH))</span></span>
+            <span class="legend-item"><span class="dot" style="background:#0284C7"></span><span>Elektronenfluss (e<sup>−</sup>)</span></span>
+            <span class="legend-item"><span class="dot" style="background:#0F766E"></span><span>Kathode / Schutz (O<sub>2</sub> → OH<sup>−</sup>)</span></span>
+          </div>
+
+          <div class="eq-grid">
+            <div>
+              <div id="eq-anode-label" class="eq-label">Anode (Oxidation)</div>
+              <div id="eq-anode" class="eq-formula">Fe → Fe<sup>2+</sup> + 2 e<sup>−</sup></div>
+            </div>
+            <div>
+              <div id="eq-cathode-label" class="eq-label">Kathode (Reduktion)</div>
+              <div id="eq-cathode" class="eq-formula">O<sub>2</sub> + 2 H<sub>2</sub>O + 4 e<sup>−</sup> → 4 OH<sup>−</sup></div>
+            </div>
+          </div>
+          <p id="eq-note" class="eq-note"></p>
+        </div>
+      </aside>
+
+      <!-- Linke Lesespalte: Klarer roter Faden -->
+      <div class="story-col">
+
+        <!-- Station 1 -->
+        <section id="kap-1" data-chapter="1" class="chapter is-active">
+          <div class="chap-kicker">01 · Rückblick &amp; Leitfrage</div>
+          <h2 class="chap-title">Warum hat ein einziges Stück Eisen Anode und Kathode?</h2>
+          <p class="chap-text">
+            Beim Daniell-Element bestehen Anode und Kathode aus zwei getrennten Metallen (Zn und Cu). Bei der Korrosion entsteht dagegen ein <strong>kurzgeschlossenes Lokalelement</strong> direkt auf demselben Werkstück – ausgelöst durch eine kleine Asymmetrie:
+          </p>
+          <ul class="strategy-list">
+            <li><strong>1. Im Material (Stahl mit Einschlüssen):</strong> Gebrauchs-Eisen enthält winzige Körnchen aus Kohlenstoff (Graphit) oder edleren Begleitmetallen. Dieses edlere Korn wirkt wie eine eingebaute Mini-Kathode (<strong>+</strong>, Reduktion von O<sub>2</sub>), während sich das unedlere Eisen daneben als Anode (<strong>−</strong>) zu Fe<sup>2+</sup> auflöst.</li>
+            <li><strong>2. Im Tropfen (Reines Eisen / Evans-Tropfen):</strong> Selbst völlig reines Eisen rostet unter einem Wassertropfen: Am dünnen Tropfenrand strömt <strong>viel O<sub>2</sub></strong> nach (höheres Potenzial → <strong>Kathode +</strong>), in der tiefen Tropfenmitte herrscht <strong>O<sub>2</sub>-Mangel</strong> (Eisen geht in Lösung → <strong>Anode −</strong>).</li>
+          </ul>
+          <div class="controls-block">
+            <div class="controls-label">Ursache für Anode &amp; Kathode auf der Bühne wählen:</div>
+            <div class="seg-group" role="group" aria-label="Lokalelement Ursache">
+              <button type="button" id="btn-ch1-inclusion" class="toggle-btn accent-teal" aria-pressed="true">1. Edler Einschluss im Stahl</button>
+              <button type="button" id="btn-ch1-evans" class="toggle-btn accent-teal" aria-pressed="false">2. Reines Eisen (Evans-Tropfen)</button>
+            </div>
+          </div>
+          <p class="chap-text" style="margin-top:14px; margin-bottom:0;">
+            Für den <strong>Korrosionsschutz</strong> bleiben damit genau zwei Wege: Entweder Wasser und Sauerstoff räumlich fernhalten (<strong>passiv</strong>) – oder das Eisen gezielt zur <strong>Kathode</strong> machen, sodass es keine Fe<sup>2+</sup>-Ionen mehr abgibt (<strong>aktiv</strong>).
+          </p>
+        </section>
+
+        <!-- Station 2 -->
+        <section id="kap-2" data-chapter="2" class="chapter">
+          <div class="chap-kicker">02 · Passiver Schutz</div>
+          <h2 class="chap-title">Nichtmetallische Überzüge: Lack &amp; Kunststoff</h2>
+          <p class="chap-text">
+            Lacke, Kunststoffe, Bitumen oder Emaille trennen die Eisenoberfläche räumlich vom umgebenden Elektrolyten. Solange die Deckschicht geschlossen bleibt, prallen Wasser- und Sauerstoffmoleküle ab – es fließt kein Korrosionsstrom.
+          </p>
+          <p class="chap-text">
+            Wird die Lackschicht jedoch durch einen Kratzer verletzt, fehlt jeder elektrochemische Schutz: Feuchtigkeit dringt unter die Ränder und löst eine fortschreitende <strong>Unterrostung</strong> aus.
+          </p>
+          <div class="controls-block">
+            <div class="controls-label">Bühne steuern:</div>
+            <div class="seg-group" role="group" aria-label="Lackschicht Zustand">
+              <button type="button" id="btn-lack-intact" class="toggle-btn accent-teal" aria-pressed="true">Intakte Lackschicht</button>
+              <button type="button" id="btn-lack-scratch" class="toggle-btn accent-rust" aria-pressed="false">Lackschicht ankratzen</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Station 3 -->
+        <section id="kap-3" data-chapter="3" class="chapter">
+          <div class="chap-kicker">03 · Passiver Schutz</div>
+          <h2 class="chap-title">Passivierung: Selbstheilende Eigenoxidschichten</h2>
+          <p class="chap-text">
+            Obwohl Aluminium (E° = −1,66 V) und Chrom (E° = −0,74 V) deutlich unedler als Eisen sind, korrodieren Aluminiumfassaden und Edelstahl-Geländer an Luft nicht:
+          </p>
+          <ul class="strategy-list" style="margin-bottom:12px;">
+            <li><strong>Aluminium</strong> bildet an Luftsauerstoff sofort eine hauchdünne, porenfreie Aluminiumoxidschicht (Al<sub>2</sub>O<sub>3</sub>).</li>
+            <li><strong>Rostfreier Edelstahl</strong> ist kein Edelmetall, sondern eine <strong>Eisenlegierung mit mindestens ca. 10,5–12 % Chrom</strong> (oft zusätzlich Nickel). Das unedlere Chrom im Stahl oxidiert an der Oberfläche bevorzugt zu einer geschlossenen, fest haftenden <strong>Chrom(III)-oxid-Schicht (Cr<sub>2</sub>O<sub>3</sub>)</strong>, die – anders als poröser Eisenrost – das darunterliegende Eisen dicht abschirmt.</li>
+          </ul>
+          <p class="chap-text">
+            Bei einem frischen Kratzer reagiert das freiliegende Aluminium bzw. das im Edelstahl enthaltene Chrom sofort erneut mit Luftsauerstoff und <strong>heilt die Schutzschicht selbst nach</strong>. Im Teilchenmodell: Die freigelegten Chrom-Atome (bzw. Aluminium-Atome) geben Elektronen an O<sub>2</sub>-Moleküle ab. Aus den entstehenden Cr<sup>3+</sup>- und O<sup>2−</sup>-Ionen wächst neues Cr<sub>2</sub>O<sub>3</sub> – die Schutzschicht entsteht also aus dem Metall selbst und dem Luftsauerstoff. Kritisch werden erst <strong>Chlorid-Ionen (Cl<sup>−</sup>)</strong> aus Streusalz oder Meerwasser: Sie können die Passivschicht lokal durchbrechen und Lochfraß auslösen.
+          </p>
+          <div class="controls-block">
+            <div class="controls-label">Bühne steuern:</div>
+            <div class="seg-group" role="group" aria-label="Passivierung Zustand">
+              <button type="button" id="btn-pass-intact" class="toggle-btn accent-teal" aria-pressed="true">Intakte Oxidschicht</button>
+              <button type="button" id="btn-pass-heal" class="toggle-btn accent-teal" aria-pressed="false">Kratzer (Selbstheilung)</button>
+              <button type="button" id="btn-pass-cl" class="toggle-btn accent-rust" aria-pressed="false">Mit Cl<sup>−</sup> (Streusalz)</button>
+            </div>
+            <div id="cl-steps" class="controls-block" hidden style="margin-top:4px;">
+              <div class="controls-label">Wirkung der Chlorid-Ionen Schritt für Schritt:</div>
+              <div class="seg-group" role="group" aria-label="Chlorid-Schritte">
+                <button type="button" id="btn-cl-step1" class="toggle-btn accent-rust" aria-pressed="true">① Schicht-Angriff</button>
+                <button type="button" id="btn-cl-step2" class="toggle-btn accent-rust" aria-pressed="false">② Heilung blockiert</button>
+                <button type="button" id="btn-cl-step3" class="toggle-btn accent-rust" aria-pressed="false">③ Tiefer Lochfraß</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Station 4 -->
+        <section id="kap-4" data-chapter="4" class="chapter">
+          <div class="chap-kicker teal">04 · Wendepunkt Passiv → Aktiv</div>
+          <h2 class="chap-title">Metallische Überzüge: Weißblech vs. Verzinken</h2>
+          <p class="chap-text">
+            Metallische Überzüge wirken unversehrt ebenfalls rein passiv. Reißt die Schicht jedoch auf, entscheidet das Standardpotenzial der Redoxpaare im entstehenden Lokalelement:
+          </p>
+          <div class="potential-strip">
+            <span>E°(Zn / Zn<sup>2+</sup>) = −0,76 V</span>
+            <span>E°(Fe / Fe<sup>2+</sup>) = −0,44 V</span>
+            <span>E°(Sn / Sn<sup>2+</sup>) = −0,14 V</span>
+          </div>
+          <p class="chap-text">
+            <strong>Weißblech (Zinn, edler):</strong> Eisen wird zur kleinen Anode gegenüber einer großen Zinn-Kathode – es kommt zu beschleunigtem Lochfraß.<br />
+            <strong>Verzinken (Zink, unedler):</strong> Zink übernimmt die Anodenrolle und schickt Elektronen zum Eisen. Damit wird das Eisen aktiv geschützt – der Übergang zum kathodischen Korrosionsschutz.
+          </p>
+          <div class="controls-block">
+            <div class="controls-label">Überzug wählen oder direkt vergleichen:</div>
+            <div class="seg-row">
+              <div class="seg-group" role="group" aria-label="Metallischer Überzug">
+                <button type="button" id="btn-coat-sn" class="toggle-btn" aria-pressed="true">Weißblech (Sn)</button>
+                <button type="button" id="btn-coat-zn" class="toggle-btn" aria-pressed="false">Verzinkt (Zn)</button>
+                <button type="button" id="btn-coat-both" class="toggle-btn accent-teal" aria-pressed="false">Nebeneinander</button>
+              </div>
+              <button type="button" id="btn-coat-scratch" class="single-toggle accent-rust" aria-pressed="true">Kratzer aktiv</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Station 5 -->
+        <section id="kap-5" data-chapter="5" class="chapter">
+          <div class="chap-kicker teal">05 · Aktiver Schutz</div>
+          <h2 class="chap-title">Kathodischer Schutz mit Opferanode</h2>
+          <p class="chap-text">
+            Schiffsrümpfe im Meerwasser oder Warmwasserspeicher aus Stahl lassen sich nicht dauerhaft fehlerfrei beschichten. Daher koppelt man sie elektrisch leitend mit einem deutlich unedleren Metall – meist <strong>Magnesium</strong> (E°(Mg / Mg<sup>2+</sup>) = −2,36 V).
+          </p>
+          <p class="chap-text">
+            Die Opferanode oxidiert bevorzugt zu Mg<sup>2+</sup>-Ionen und liefert fortlaufend Elektronen in das Eisenbauteil. Am Stahl findet ausschließlich die Sauerstoffreduktion zu OH<sup>−</sup> statt: Das Eisen bleibt als <strong>Kathode</strong> blank, während der Magnesiumblock langsam schrumpft und regelmäßig getauscht werden muss.
+          </p>
+          <div class="controls-block">
+            <div class="controls-label">Bühne steuern:</div>
+            <div class="seg-group" role="group" aria-label="Opferanode Zustand">
+              <button type="button" id="btn-anode-on" class="toggle-btn accent-teal" aria-pressed="true">Mg-Opferanode verbunden</button>
+              <button type="button" id="btn-anode-off" class="toggle-btn accent-rust" aria-pressed="false">Leitung offen</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Station 6 -->
+        <section id="kap-6" data-chapter="6" class="chapter">
+          <div class="chap-kicker teal">06 · Aktiver Schutz</div>
+          <h2 class="chap-title">Fremdstromschutz für Pipelines</h2>
+          <p class="chap-text">
+            Bei kilometerlangen Erdgas-Pipelines im feuchten Boden würden Opferanoden zu schnell verbraucht. Statt eines unedlen Metalls übernimmt eine <strong>Gleichspannungsquelle</strong> die Rolle des Elektronenlieferanten.
+          </p>
+          <p class="chap-text">
+            Die Pipeline liegt am <strong>Minuspol</strong> (Kathode) und wird dauerhaft mit Elektronen versorgt. Der <strong>Pluspol</strong> ist an eine korrosionsbeständige (inerte) Hilfsanode (z. B. Graphit oder Titan mit Mischoxidbeschichtung) angeschlossen, an der Wasser zu Sauerstoff oxidiert wird.
+          </p>
+          <div class="controls-block">
+            <div class="controls-label">Bühne steuern:</div>
+            <div class="seg-group" role="group" aria-label="Fremdstrom Zustand">
+              <button type="button" id="btn-iccp-on" class="toggle-btn accent-teal" aria-pressed="true">Gleichstrom ein</button>
+              <button type="button" id="btn-iccp-off" class="toggle-btn accent-rust" aria-pressed="false">Gleichstrom aus</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Abschnitt 7: Ruhiger Gesamtvergleich -->
+    <section id="kap-7" data-chapter="7" class="full-section">
+      <div class="section-head">
+        <div class="chap-kicker">07 · Systematische Übersicht</div>
+        <h2 class="section-title">Passiver und aktiver Korrosionsschutz im Vergleich</h2>
+        <p class="section-sub">Alle behandelten Verfahren nach Wirkprinzip, Verhalten bei mechanischer Beschädigung und typischer Anwendung.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Kategorie</th>
+              <th>Verfahren</th>
+              <th>Wirkprinzip</th>
+              <th>Verhalten bei Kratzer</th>
+              <th>Anwendung &amp; Grenze</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Passiv</strong></td>
+              <td>Lack / Kunststoff</td>
+              <td>Räumliche Barriere gegen O<sub>2</sub> und H<sub>2</sub>O</td>
+              <td class="tag-rust">Unterrostung (Fe → Fe<sup>2+</sup> + 2 e<sup>−</sup>)</td>
+              <td>Gartenzaun, Brücken, Karosserie · regelmäßiges Nachstreichen</td>
+            </tr>
+            <tr>
+              <td><strong>Passiv</strong></td>
+              <td>Passivierung (Al, Cr)</td>
+              <td>Dichte Eigenoxidschicht (Al<sub>2</sub>O<sub>3</sub> / Cr<sub>2</sub>O<sub>3</sub>)</td>
+              <td class="tag-teal">Heilt an Luftsauerstoff selbst nach</td>
+              <td>Edelstahl, Al-Fassaden · anfällig gegen Cl<sup>−</sup> (Streusalz)</td>
+            </tr>
+            <tr>
+              <td><strong>Passiv</strong></td>
+              <td>Edler Überzug (Sn)</td>
+              <td>Metallische Barriere, E°(Sn/Sn<sup>2+</sup>) &gt; E°(Fe/Fe<sup>2+</sup>)</td>
+              <td class="tag-rust">Beschleunigter Lochfraß am Eisen</td>
+              <td>Weißblech-Konservendosen · ungeeignet bei mechanischem Abrieb</td>
+            </tr>
+            <tr>
+              <td><strong class="tag-teal">Brücke</strong></td>
+              <td>Unedler Überzug (Zn)</td>
+              <td>Barriere + Elektronenabgabe an Fe bei Schaden</td>
+              <td class="tag-teal">Zn wird Anode, Eisen bleibt Kathode</td>
+              <td>Leitplanken, Dachrinnen · Zinkschicht verbraucht sich lokal</td>
+            </tr>
+            <tr>
+              <td><strong class="tag-teal">Aktiv</strong></td>
+              <td>Opferanode (Mg, Zn)</td>
+              <td>Unedleres Metall wird über Leiter zur Anode</td>
+              <td class="tag-teal">Fe bleibt geschützte Kathode</td>
+              <td>Schiffsrümpfe, Warmwasserboiler · Anode periodisch tauschen</td>
+            </tr>
+            <tr>
+              <td><strong class="tag-teal">Aktiv</strong></td>
+              <td>Fremdstromschutz</td>
+              <td>Gleichspannung drückt e<sup>−</sup> in das Bauwerk</td>
+              <td class="tag-teal">Fe am Minuspol dauerhaft Kathode</td>
+              <td>Erdgas-Pipelines, Hafenanlagen · permanente Stromversorgung nötig</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Abschnitt 8: Transfer-Check (4 Kursstufen-Fälle) -->
+    <section id="kap-8" data-chapter="8" class="full-section">
+      <div class="section-head">
+        <div class="chap-kicker teal">08 · Transfer-Check (Kursstufe)</div>
+        <h2 class="section-title">Vier Praxisfälle fachsprachlich beurteilen</h2>
+        <p class="section-sub">Ordne jedes Beispiel elektrochemisch ein und prüfe deine Begründung anhand der Standardpotenziale.</p>
+      </div>
+
+      <div class="quiz-bar">
+        <span id="quiz-score">0 von 4 Fällen bearbeitet</span>
+        <button type="button" id="quiz-reset" class="reset-link">Antworten zurücksetzen</button>
+      </div>
+
+      <div id="quiz-list" class="quiz-list"></div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('particle-canvas');
+      const ctx = canvas.getContext('2d');
+      const DPR = Math.min(window.devicePixelRatio || 1, 2);
+      const W = 660;
+      const H = 415;
+      canvas.width = W * DPR;
+      canvas.height = H * DPR;
+      ctx.scale(DPR, DPR);
+
+      const state = {
+        chapter: 1,
+        ch1Mode: 'inclusion', // 'inclusion' | 'evans'
+        paused: false,
+        slowMo: false,
+        lackScratched: false,
+        passMode: 'intact', // 'intact' | 'heal' | 'chloride'
+        clStep: 1, // 1 | 2 | 3
+        healStart: 0,
+        animClock: 0,
+        lastFrame: 0,
+        coatMode: 'sn', // 'sn' | 'zn' | 'both'
+        coatScratched: true,
+        anodeConnected: true,
+        iccpOn: true
+      };
+
+      const META = {
+        1: {
+          kicker: 'Station 1 · Ausgangslage (Lokalelement)',
+          title: () => state.ch1Mode === 'inclusion'
+            ? 'Kontakt-Lokalelement: Stahl mit edlem Einschluss'
+            : 'Belüftungselement (Evans-Tropfen): Reines Eisen',
+          corroding: true,
+          anode: () => state.ch1Mode === 'inclusion'
+            ? 'Fe → Fe<sup>2+</sup> + 2 e<sup>−</sup>  (unedleres Eisen neben Einschluss)'
+            : 'Fe → Fe<sup>2+</sup> + 2 e<sup>−</sup>  (Tropfenmitte: O<sub>2</sub>-Mangel)',
+          cathode: () => state.ch1Mode === 'inclusion'
+            ? 'O<sub>2</sub> + 2 H<sub>2</sub>O + 4 e<sup>−</sup> → 4 OH<sup>−</sup>  (am edlen C/Cu-Korn)'
+            : 'O<sub>2</sub> + 2 H<sub>2</sub>O + 4 e<sup>−</sup> → 4 OH<sup>−</sup>  (Tropfenrand: viel O<sub>2</sub>)',
+          note: () => state.ch1Mode === 'inclusion'
+            ? 'Das eingelagerte Graphit-/Edelmetall-Korn wirkt wie eine kurzgeschlossene Mini-Kathode (+): Es nimmt Elektronen aus dem Eisen auf und überträgt sie an O₂, während sich das Eisen daneben als Anode (−) auflöst.'
+            : 'Auch auf völlig reinem Eisen entsteht eine Trennung: Am dünnen Tropfenrand ist die O₂-Konzentration hoch (höheres Potenzial nach Nernst → Kathode +), in der O₂-armen Mitte löst sich Eisen als Anode (−) auf.'
+        },
+        2: {
+          kicker: 'Station 2 · Passiver Schutz',
+          title: () => state.lackScratched ? 'Verletzte Lackschicht: Lokale Unterrostung' : 'Intakte Lackschicht als räumliche Barriere',
+          corroding: () => state.lackScratched,
+          anode: () => state.lackScratched ? 'Fe → Fe<sup>2+</sup> + 2 e<sup>−</sup>  (am Kratzer)' : 'Keine Oxidation (Fe abgeschirmt)',
+          cathode: () => state.lackScratched ? 'O<sub>2</sub> + 2 H<sub>2</sub>O + 4 e<sup>−</sup> → 4 OH<sup>−</sup>' : 'Keine Reduktion (kein O<sub>2</sub>/H<sub>2</sub>O-Kontakt)',
+          note: () => state.lackScratched
+            ? 'Am Kratzer dringt der Elektrolyt unter die Lackschicht ein. Weil kein unedleres Metall vorhanden ist, korrodiert das Eisen direkt.'
+            : 'Die geschlossene Polymerschicht blockiert Wasser und Sauerstoff vollständig – der Stoffaustausch kommt zum Erliegen.'
+        },
+        3: {
+          kicker: 'Station 3 · Passivierung',
+          title: () => {
+            if (state.passMode === 'intact') return 'Dichte Eigenoxidschicht (Al₂O₃ / Cr₂O₃)';
+            if (state.passMode === 'heal') return 'Kratzer an Luft: Metall + O₂ bilden neues Oxid';
+            if (state.clStep === 1) return '① Chlorid-Ionen greifen die Passivschicht an';
+            if (state.clStep === 2) return '② Cl⁻ blockieren die Selbstheilung';
+            return '③ Chlorid-Ionen lösen tiefen Lochfraß aus';
+          },
+          corroding: () => state.passMode === 'chloride',
+          anodeLabel: () => {
+            if (state.passMode === 'heal') return 'Oxidation (Metall am Kratzer)';
+            if (state.passMode === 'chloride') {
+              if (state.clStep === 1) return 'Angriff';
+              if (state.clStep === 2) return 'In der Pore';
+            }
+            return 'Anode (Oxidation)';
+          },
+          cathodeLabel: () => {
+            if (state.passMode === 'heal') return 'Reduktion (Luftsauerstoff)';
+            if (state.passMode === 'chloride') {
+              if (state.clStep === 1) return 'Folge';
+              if (state.clStep === 2) return 'Warum keine Heilung?';
+            }
+            return 'Kathode (Reduktion)';
+          },
+          anode: () => {
+            if (state.passMode === 'heal') return '4 Cr → 4 Cr<sup>3+</sup> + 12 e<sup>−</sup>  (Al analog)';
+            if (state.passMode === 'chloride') {
+              if (state.clStep === 1) return 'Cl<sup>−</sup> verdrängen O<sup>2−</sup> aus Al<sub>2</sub>O<sub>3</sub> / Cr<sub>2</sub>O<sub>3</sub>';
+              if (state.clStep === 2) return 'Al → Al<sup>3+</sup> + 3 e<sup>−</sup>  (Al<sup>3+</sup> bleibt gelöst)';
+              return 'Al → Al<sup>3+</sup> + 3 e<sup>−</sup>  (winzige Anode; Edelstahl: Fe → Fe<sup>2+</sup> + 2 e<sup>−</sup>)';
+            }
+            return 'Keine fortschreitende Oxidation';
+          },
+          cathode: () => {
+            if (state.passMode === 'heal') return '3 O<sub>2</sub> + 12 e<sup>−</sup> → 6 O<sup>2−</sup>';
+            if (state.passMode === 'chloride') {
+              if (state.clStep === 1) return 'lösliche Metall-Chlorid-Komplexe → Pore in der Schicht';
+              if (state.clStep === 2) return 'Cl<sup>−</sup> reichern sich an → kein festes Al<sub>2</sub>O<sub>3</sub>';
+              return 'O<sub>2</sub> + 2 H<sub>2</sub>O + 4 e<sup>−</sup> → 4 OH<sup>−</sup>  (große Kathodenfläche)';
+            }
+            return 'Keine Reduktion (Passivschicht dicht)';
+          },
+          note: () => {
+            if (state.passMode === 'intact') return 'Im Edelstahl (> 10,5 % Chromanteil) bildet das unedlere Chrom an der Oberfläche eine porenfreie Cr₂O₃-Schicht (analog Al₂O₃ auf Aluminium) und schützt so den Stahl.';
+            if (state.passMode === 'heal') return 'Gesamt: 4 Cr + 3 O₂ → 2 Cr₂O₃ (analog 4 Al + 3 O₂ → 2 Al₂O₃). Die neue Schicht besteht aus Cr³⁺ aus dem Metall und O²⁻ aus dem Luftsauerstoff.';
+            if (state.clStep === 1) return 'Kleine Cl⁻-Ionen lagern sich an Schwachstellen der Oxidschicht an und lösen Oxid-Bausteine als lösliche Chlorid-Komplexe heraus.';
+            if (state.clStep === 2) return 'Die gelösten Al³⁺-Ionen ziehen weitere Cl⁻ in die Pore (Ladungsausgleich). Statt eines festen Oxid-Deckels bleibt eine konzentrierte Salzlösung – O₂ kann die Lücke nicht mehr verschließen.';
+            return 'Kleine Anode im Loch, riesige Kathode auf der intakten Oberfläche: Der gesamte Elektronenstrom konzentriert sich auf das Loch – es frisst sich schnell in die Tiefe (Lochfraß).';
+          }
+        },
+        4: {
+          kicker: 'Station 4 · Wendepunkt Passiv → Aktiv',
+          title: () => {
+            if (state.coatMode === 'both') {
+              return state.coatScratched ? 'Direktvergleich bei Kratzer: Weißblech vs. Verzinkt' : 'Direktvergleich: Beide Überzüge intakt';
+            }
+            const name = state.coatMode === 'sn' ? 'Weißblech (Zinn, E° = −0,14 V)' : 'Verzinktes Eisen (Zink, E° = −0,76 V)';
+            return state.coatScratched ? name + ' mit Kratzer' : name + ' — Barriere intakt';
+          },
+          corroding: () => state.coatScratched && state.coatMode === 'sn',
+          anode: () => {
+            if (!state.coatScratched) return 'Keine Oxidation (Metallüberzug geschlossen)';
+            if (state.coatMode === 'both') return 'Sn-Seite: Fe → Fe<sup>2+</sup> + 2 e<sup>−</sup> · Zn-Seite: Zn → Zn<sup>2+</sup> + 2 e<sup>−</sup>';
+            return state.coatMode === 'sn'
+              ? 'Fe → Fe<sup>2+</sup> + 2 e<sup>−</sup>  (Eisen löst sich!)'
+              : 'Zn → Zn<sup>2+</sup> + 2 e<sup>−</sup>  (Zink opfert sich)';
+          },
+          cathode: () => {
+            if (!state.coatScratched) return 'Keine Reduktion';
+            if (state.coatMode === 'both') return 'O<sub>2</sub> + 2 H<sub>2</sub>O + 4 e<sup>−</sup> → 4 OH<sup>−</sup>  (links an Sn, rechts an Fe)';
+            return state.coatMode === 'sn'
+              ? 'O<sub>2</sub> + 2 H<sub>2</sub>O + 4 e<sup>−</sup> → 4 OH<sup>−</sup>  (an Zinn)'
+              : 'O<sub>2</sub> + 2 H<sub>2</sub>O + 4 e<sup>−</sup> → 4 OH<sup>−</sup>  (am Eisen)';
+          },
+          note: () => {
+            if (!state.coatScratched) return 'Solange kein Kratzer vorliegt, wirken sowohl Zinn als auch Zink rein passiv als physikalische Hülle.';
+            if (state.coatMode === 'both') return 'Gegensätzlicher Elektronenfluss: Links (Sn) verliert Eisen Elektronen und rostet stark; rechts (Zn) empfängt Eisen Elektronen und bleibt geschützt.';
+            return state.coatMode === 'sn'
+              ? 'Da E°(Fe/Fe²⁺) < E°(Sn/Sn²⁺), wird Eisen am Kratzer zur kleinen Anode gegen eine große Zinn-Kathode: beschleunigter Lochfraß.'
+              : 'Da E°(Zn/Zn²⁺) < E°(Fe/Fe²⁺), liefert Zink Elektronen an das Eisen. Das Eisen wird zur geschützten Kathode.';
+          }
+        },
+        5: {
+          kicker: 'Station 5 · Aktiver Schutz',
+          title: () => state.anodeConnected ? 'Kathodischer Schutz mit Magnesium-Opferanode' : 'Stahlbauteil ohne Opferanode im Meerwasser',
+          corroding: () => !state.anodeConnected,
+          anode: () => state.anodeConnected ? 'Mg → Mg<sup>2+</sup> + 2 e<sup>−</sup>  (Opferanode)' : 'Fe → Fe<sup>2+</sup> + 2 e<sup>−</sup>  (Eisen korrodiert)',
+          cathode: () => 'O<sub>2</sub> + 2 H<sub>2</sub>O + 4 e<sup>−</sup> → 4 OH<sup>−</sup>  (am Eisen)',
+          note: () => state.anodeConnected
+            ? 'Magnesium (E° = −2,36 V) gibt über den Leiter Elektronen ins Eisen ab. Am Rumpf entstehen nur OH⁻-Ionen; der Mg-Block baut sich langsam ab.'
+            : 'Ist die leitende Verbindung unterbrochen, schützt die Magnesiumanode nicht mehr – das Eisen bildet selbst Lokalelemente.'
+        },
+        6: {
+          kicker: 'Station 6 · Aktiver Schutz',
+          title: () => state.iccpOn ? 'Fremdstromschutz: Pipeline am Minuspol' : 'Fremdstrom ausgeschaltet',
+          corroding: () => !state.iccpOn,
+          anode: () => state.iccpOn ? '2 H<sub>2</sub>O → O<sub>2</sub> + 4 H<sup>+</sup> + 4 e<sup>−</sup>  (inerte Hilfsanode +)' : 'Fe → Fe<sup>2+</sup> + 2 e<sup>−</sup>  (an der Pipeline)',
+          cathode: () => 'O<sub>2</sub> + 2 H<sub>2</sub>O + 4 e<sup>−</sup> → 4 OH<sup>−</sup>  (an der Pipeline −)',
+          note: () => state.iccpOn
+            ? 'Die Gleichspannungsquelle drückt Elektronen in die Pipeline (Kathode). An der inerten Hilfsanode wird Wasser zu Sauerstoff oxidiert.'
+            : 'Ohne Gleichstrom fehlt das negative Schutzpotenzial; im feuchten Erdreich beginnt die Korrosion der Rohrwand.'
+        },
+        7: {
+          kicker: 'Station 7 · Systematik',
+          title: 'Brückenprinzip: Verzinkter Stahl mit Kratzer',
+          corroding: false,
+          anode: 'Zn → Zn<sup>2+</sup> + 2 e<sup>−</sup>',
+          cathode: 'O<sub>2</sub> + 2 H<sub>2</sub>O + 4 e<sup>−</sup> → 4 OH<sup>−</sup>',
+          note: 'Das Verzinken verbindet passiven Barriereschutz mit aktivem kathodischem Nahschutz bei kleinen Beschädigungen.'
+        },
+        8: {
+          kicker: 'Station 8 · Transfer-Check',
+          title: 'Kathodischer Schutz am Warmwasserspeicher (Mg-Anode)',
+          corroding: false,
+          anode: 'Mg → Mg<sup>2+</sup> + 2 e<sup>−</sup>',
+          cathode: 'O<sub>2</sub> + 2 H<sub>2</sub>O + 4 e<sup>−</sup> → 4 OH<sup>−</sup>',
+          note: 'Nutze die Beobachtungen der Stationen 1–6 zur Auswertung der vier Praxisfälle.'
+        }
+      };
+
+      // Zentrale Master-Phase verhindert jedes Überholen/Verklumpen von Teilchen
+      let masterPhase = 0;
+
+      function streamProg(idx, count, speedMult = 1, phaseOffset = 0) {
+        return (masterPhase * speedMult + phaseOffset + idx / count) % 1;
+      }
+
+      // Quadratische Bézier-Kurve für gerichtete Ionen-Diffusion durch den Elektrolyten
+      function quadPoint(t, x0, y0, cx, cy, x1, y1) {
+        const u = 1 - t;
+        return {
+          x: u * u * x0 + 2 * u * t * cx + t * t * x1,
+          y: u * u * y0 + 2 * u * t * cy + t * t * y1
+        };
+      }
+
+      function drawCurvedDiffusionGuide(x0, y0, cx, cy, x1, y1, color) {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.globalAlpha = 0.45;
+        ctx.lineWidth = 1.3;
+        ctx.setLineDash([3, 4]);
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.quadraticCurveTo(cx, cy, x1, y1);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        // Kleine Pfeilspitze am Ziel (Rost)
+        const pPrev = quadPoint(0.9, x0, y0, cx, cy, x1, y1);
+        const ang = Math.atan2(y1 - pPrev.y, x1 - pPrev.x);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x1 - 6 * Math.cos(ang - 0.48), y1 - 6 * Math.sin(ang - 0.48));
+        ctx.lineTo(x1 - 6 * Math.cos(ang + 0.48), y1 - 6 * Math.sin(ang + 0.48));
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Echte ausgefressene Korrosionsmulde (Materialabtrag im Metall, mit Elektrolyt gefüllt)
+      function drawAnodePit(cx, ySurface, rx, depth, waterColor = 'rgba(218, 239, 253, 0.96)') {
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(cx, ySurface, rx, depth, 0, 0, Math.PI);
+        ctx.closePath();
+        ctx.fillStyle = waterColor;
+        ctx.fill();
+        ctx.strokeStyle = '#EA580C';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(cx, ySurface, rx, depth, 0, 0.06, Math.PI - 0.06);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Realistischer, poröser/schuppiger Rostbelag direkt AUF der Metalloberfläche (statt abstrakter Plakette)
+      function drawPorousRustMound(cx, ySurface, halfW, height, labelText, labelYOffset = -24) {
+        ctx.save();
+        // Poröse Rost-Körnchen in drei Rost-Nuancen geschichtet (mit kleinen Poren dazwischen)
+        const flakes = [
+          { dx: -0.78, dy: -0.22, rx: 0.24, ry: 0.24, col: '#9A3412' },
+          { dx: -0.46, dy: -0.30, rx: 0.28, ry: 0.28, col: '#C2410C' },
+          { dx: -0.12, dy: -0.25, rx: 0.30, ry: 0.26, col: '#9A3412' },
+          { dx:  0.24, dy: -0.28, rx: 0.28, ry: 0.27, col: '#B45309' },
+          { dx:  0.60, dy: -0.22, rx: 0.25, ry: 0.23, col: '#9A3412' },
+          { dx: -0.56, dy: -0.58, rx: 0.22, ry: 0.22, col: '#B45309' },
+          { dx: -0.22, dy: -0.68, rx: 0.26, ry: 0.25, col: '#C2410C' },
+          { dx:  0.14, dy: -0.64, rx: 0.25, ry: 0.24, col: '#9A3412' },
+          { dx:  0.46, dy: -0.54, rx: 0.21, ry: 0.21, col: '#C2410C' },
+          { dx: -0.04, dy: -0.92, rx: 0.22, ry: 0.20, col: '#B45309' }
+        ];
+        flakes.forEach((f) => {
+          ctx.beginPath();
+          ctx.ellipse(
+            cx + f.dx * halfW,
+            ySurface + f.dy * height,
+            Math.max(3.5, f.rx * halfW),
+            Math.max(3, f.ry * height),
+            0, 0, Math.PI * 2
+          );
+          ctx.fillStyle = f.col;
+          ctx.fill();
+        });
+
+        if (labelText) {
+          const ly = ySurface - height + labelYOffset;
+          ctx.strokeStyle = '#9A3412';
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(cx, ySurface - height - 3);
+          ctx.lineTo(cx, ly + 7);
+          ctx.stroke();
+
+          ctx.fillStyle = '#9A3412';
+          ctx.font = '700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(labelText, cx, ly);
+        }
+        ctx.restore();
+      }
+
+      function val(x) {
+        return typeof x === 'function' ? x() : x;
+      }
+
+      function updateMetaUI() {
+        const m = META[state.chapter];
+        document.getElementById('stage-kicker').textContent = m.kicker;
+        document.getElementById('stage-title').textContent = val(m.title);
+        document.getElementById('eq-anode-label').textContent = val(m.anodeLabel) || 'Anode (Oxidation)';
+        document.getElementById('eq-cathode-label').textContent = val(m.cathodeLabel) || 'Kathode (Reduktion)';
+        document.getElementById('eq-anode').innerHTML = val(m.anode);
+        document.getElementById('eq-cathode').innerHTML = val(m.cathode);
+        document.getElementById('eq-note').textContent = val(m.note);
+        document.getElementById('cl-steps').hidden = !(state.chapter === 3 && state.passMode === 'chloride');
+
+        const pill = document.getElementById('stage-status');
+        const bad = val(m.corroding);
+        pill.textContent = bad ? 'Korrosion aktiv' : 'Metall geschützt';
+        pill.classList.toggle('rust', bad);
+      }
+
+      // Zeichen-Helfer
+      function drawRoundedRect(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function drawPill(x, y, text, fill, stroke, textColor) {
+        ctx.save();
+        ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        const w = ctx.measureText(text).width + 18;
+        const h = 24;
+        ctx.fillStyle = fill;
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 1;
+        drawRoundedRect(x - w / 2, y - h / 2, w, h, 12);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = textColor;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, x, y + 0.5);
+        ctx.restore();
+      }
+
+      function drawIon(x, y, label, fill, stroke, radius = 13.5, alpha = 1) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fillStyle = fill;
+        ctx.fill();
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = stroke;
+        ctx.font = '700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, x, y + 0.5);
+        ctx.restore();
+      }
+
+      function drawElectron(x, y) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(x, y, 8.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#0284C7';
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('e⁻', x, y + 0.5);
+        ctx.restore();
+      }
+
+      function drawDashedGuide(x1, y1, x2, y2, color) {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        // Pfeilspitze am Ziel
+        const ang = Math.atan2(y2 - y1, x2 - x1);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - 7 * Math.cos(ang - 0.45), y2 - 7 * Math.sin(ang - 0.45));
+        ctx.lineTo(x2 - 7 * Math.cos(ang + 0.45), y2 - 7 * Math.sin(ang + 0.45));
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawMetalSlab(x, y, w, h, label, fill = '#475569', dotColor = '#64748B', textColor = '#F8FAFC') {
+        ctx.fillStyle = fill;
+        ctx.fillRect(x, y, w, h);
+        ctx.fillStyle = dotColor;
+        for (let gx = x + 22; gx <= x + w - 18; gx += 32) {
+          for (let gy = y + 20; gy <= y + h - 22; gy += 28) {
+            ctx.beginPath();
+            ctx.arc(gx, gy, 4.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.fillStyle = textColor;
+        ctx.font = '600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(label, x + 16, y + h - 12);
+      }
+
+      function drawWaterDrop(cx, yBase, rx, ry, label) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(cx, yBase, rx, ry, 0, Math.PI, 0, false);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(224, 242, 254, 0.72)';
+        ctx.fill();
+        ctx.strokeStyle = '#94A3B8';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.fillStyle = '#475569';
+        ctx.font = '500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, cx, yBase - ry + 22);
+        ctx.restore();
+      }
+
+      // Farbige aktive Kontaktleiste direkt an der Phasengrenze Metall / Elektrolyt
+      function drawSurfaceZone(x1, x2, y, role) {
+        ctx.save();
+        ctx.fillStyle = role === 'anode' ? '#EA580C' : '#0D9488';
+        ctx.fillRect(x1, y - 2.5, x2 - x1, 5);
+        ctx.restore();
+      }
+
+      // Nahtloser Übergang an jeder Kathode: O₂ (erste Bahnhälfte) trifft auf die Kathode und wird zu OH⁻ (zweite Bahnhälfte)
+      function drawO2ToOH(prog, o2Start, cathodePt, ohCtrl, ohEnd, r = 13) {
+        if (prog < 0.5) {
+          const k = prog / 0.5;
+          const x = o2Start.x + (cathodePt.x - o2Start.x) * k;
+          const y = o2Start.y + (cathodePt.y - o2Start.y) * k;
+          drawIon(x, y, 'O₂', '#F8FAFC', '#475569', r - 0.5, 1);
+        } else {
+          const k = (prog - 0.5) / 0.5;
+          const pos = quadPoint(k, cathodePt.x, cathodePt.y, ohCtrl.x, ohCtrl.y, ohEnd.x, ohEnd.y);
+          const alpha = k > 0.85 ? (1 - k) / 0.15 : 1;
+          drawIon(pos.x, pos.y, 'OH⁻', '#F0FDFA', '#0F766E', r, alpha);
+        }
+      }
+
+      // Ortsfeste Elektroden-Klammer + Schild (ANODE / KATHODE)
+      function drawElectrodeZone(x1, x2, yBracket, badgeX, badgeY, text, role) {
+        const isAnode = role === 'anode';
+        const stroke = isAnode ? '#EA580C' : '#0F766E';
+        const fill = isAnode ? '#FFF7ED' : '#F0FDFA';
+        const fg = isAnode ? '#9A3412' : '#0F766E';
+        const midX = (x1 + x2) / 2;
+
+        ctx.save();
+        // Klammer direkt unter/über der Zone
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 1.6;
+        const tick = badgeY > yBracket ? -5 : 5;
+        ctx.beginPath();
+        ctx.moveTo(x1, yBracket + tick);
+        ctx.lineTo(x1, yBracket);
+        ctx.lineTo(x2, yBracket);
+        ctx.lineTo(x2, yBracket + tick);
+        ctx.stroke();
+
+        // Verbindungsstrich zum Schild
+        ctx.beginPath();
+        ctx.moveTo(midX, yBracket);
+        ctx.lineTo(badgeX, badgeY + (badgeY > yBracket ? -12 : 12));
+        ctx.stroke();
+
+        // Schild
+        ctx.font = '700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        const w = ctx.measureText(text).width + 18;
+        const h = 24;
+        ctx.fillStyle = fill;
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 1.6;
+        drawRoundedRect(badgeX - w / 2, badgeY - h / 2, w, h, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = fg;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, badgeX, badgeY + 0.5);
+        ctx.restore();
+      }
+
+      // Station 1: Ausgangslage (Modus A: Edler Einschluss | Modus B: Evans-Tropfen)
+      function drawChapter1(time) {
+        if (state.ch1Mode === 'evans') {
+          // Symmetrisches Belüftungselement (Evans-Tropfen auf reinem Eisen)
+          drawWaterDrop(330, 215, 240, 132, 'Regentropfen auf reinem Eisen (Belüftungselement)');
+          drawMetalSlab(60, 215, 540, 110, '');
+          ctx.fillStyle = '#F8FAFC';
+          ctx.font = '600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Reines, homogenes Eisen (Fe)', 330, 313);
+
+          // Echte ausgefressene Mulde in der O₂-armen Tropfenmitte (Materialverlust!)
+          drawAnodePit(330, 215, 42, 14);
+
+          // Hinweise zu O₂-Wegen im Tropfen
+          ctx.fillStyle = '#0F766E';
+          ctx.font = '700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+          ctx.fillText('viel O₂ (Rand)', 124, 140);
+          ctx.fillText('viel O₂ (Rand)', 536, 140);
+          ctx.fillStyle = '#9A3412';
+          ctx.fillText('O₂-Mangel (Mitte)', 330, 124);
+
+          // Aktive Zonen direkt an der Eisen-Oberfläche
+          drawSurfaceZone(102, 174, 215, 'cathode');
+          drawSurfaceZone(286, 374, 215, 'anode');
+          drawSurfaceZone(486, 558, 215, 'cathode');
+
+          // Zwei echte poröse Rost-Ablagerungen (Rost-Ring) AUF dem Eisen zwischen Mitte und Rand
+          drawPorousRustMound(228, 215, 28, 20, 'Rost-Ring FeO(OH)', -34);
+          drawPorousRustMound(432, 215, 28, 20, 'Rost-Ring FeO(OH)', -34);
+
+          // Diffusions-Leitkurven von Fe²⁺ (aus Mitte) und OH⁻ (vom Rand) direkt zum Rost-Ring
+          drawCurvedDiffusionGuide(314, 208, 274, 168, 238, 200, '#C2410C');
+          drawCurvedDiffusionGuide(346, 208, 386, 168, 422, 200, '#C2410C');
+          drawCurvedDiffusionGuide(152, 204, 184, 174, 216, 200, '#0F766E');
+          drawCurvedDiffusionGuide(508, 204, 476, 174, 444, 200, '#0F766E');
+
+          // Elektronen fließen gleichmäßig verteilt von der Mitte zu beiden Rändern
+          drawDashedGuide(312, 255, 142, 234, '#0284C7');
+          drawDashedGuide(348, 255, 518, 234, '#0284C7');
+          for (let i = 0; i < 3; i++) {
+            const prog = streamProg(i, 3, 1.0);
+            drawElectron(312 + (142 - 312) * prog, 255 - prog * 21);
+            drawElectron(348 + (518 - 348) * prog, 255 - prog * 21);
+          }
+
+          // Fe²⁺ wandert aus der Mulde nach links & rechts direkt in den Rost-Ring!
+          for (let i = 0; i < 2; i++) {
+            const pL = streamProg(i, 2, 0.72, 0.0);
+            const posL = quadPoint(pL, 316, 210, 278, 165, 242, 202);
+            const alphaL = pL > 0.86 ? (1 - pL) / 0.14 : 1;
+            drawIon(posL.x, posL.y, 'Fe²⁺', '#FFF7ED', '#C2410C', 13, alphaL);
+
+            const pR = streamProg(i, 2, 0.72, 0.25);
+            const posR = quadPoint(pR, 344, 210, 382, 165, 418, 202);
+            const alphaR = pR > 0.86 ? (1 - pR) / 0.14 : 1;
+            drawIon(posR.x, posR.y, 'Fe²⁺', '#FFF7ED', '#C2410C', 13, alphaR);
+          }
+
+          // O₂ tritt am dünnen Tropfenrand ein -> trifft auf die Kathode -> wird zu OH⁻ und wandert in den Rost-Ring!
+          for (let i = 0; i < 2; i++) {
+            const prog = streamProg(i, 2, 0.56, 0.12);
+            [-1, 1].forEach((dir) => {
+              const rimX = 330 + dir * 186;
+              const rustX = 330 + dir * 116;
+              drawO2ToOH(
+                prog,
+                { x: rimX + dir * 20, y: 156 },
+                { x: rimX - dir * 4, y: 202 },
+                { x: (rimX + rustX) / 2, y: 170 },
+                { x: rustX, y: 202 },
+                13
+              );
+            });
+          }
+
+          drawElectrodeZone(102, 174, 334, 138, 378, 'KATHODE (+) · viel O₂', 'cathode');
+          drawElectrodeZone(286, 374, 334, 330, 378, 'ANODE (−) · O₂-arm', 'anode');
+          drawElectrodeZone(486, 558, 334, 522, 378, 'KATHODE (+) · viel O₂', 'cathode');
+          return;
+        }
+
+        // Standard-Modus: Kontakt-Lokalelement durch edlen Einschluss (C / Cu) im Stahl
+        drawWaterDrop(330, 215, 232, 130, 'Wassertropfen (Elektrolyt mit gelöstem O₂)');
+        drawMetalSlab(60, 215, 540, 110, 'Stahl: Eisengitter (Fe, unedler)');
+
+        // Echte ausgefressene Korrosionsmulde links im Eisen (Materialverlust statt braunem Balken)
+        drawAnodePit(196, 215, 44, 15);
+
+        // Eingelagertes edleres Korn (Graphit / edles Begleitmetall) rechts an der Oberfläche
+        ctx.save();
+        ctx.fillStyle = '#1E293B';
+        drawRoundedRect(424, 215, 104, 48, 6);
+        ctx.fill();
+        ctx.strokeStyle = '#CBD5E1';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Edles Korn', 476, 234);
+        ctx.font = '500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.fillStyle = '#CBD5E1';
+        ctx.fillText('(Graphit C / Cu)', 476, 250);
+        ctx.restore();
+
+        // Aktive Oberflächen-Kontaktleisten für Anode (Fe) und Kathode (Einschluss)
+        drawSurfaceZone(148, 244, 215, 'anode');
+        drawSurfaceZone(424, 528, 215, 'cathode');
+
+        // Echter poröser Rosthaufen AUF der Eisenoberfläche zwischen Anode und Kathode
+        drawPorousRustMound(326, 215, 42, 26, 'Poröser Rost · FeO(OH)', -38);
+
+        // Gestrichelte Diffusionsbahnen: Fe²⁺ (von links) und OH⁻ (von rechts) treffen sich genau am Rost!
+        drawCurvedDiffusionGuide(196, 206, 255, 152, 306, 198, '#C2410C');
+        drawCurvedDiffusionGuide(446, 204, 392, 154, 346, 198, '#0F766E');
+
+        // Gleichmäßig verteilte Elektronen im Metall vom Eisen in den edlen Einschluss
+        drawDashedGuide(215, 252, 420, 240, '#0284C7');
+        ctx.fillStyle = '#BAE6FD';
+        ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('e⁻-Kurzschluss im Metall', 320, 276);
+
+        for (let i = 0; i < 5; i++) {
+          const prog = streamProg(i, 5, 1.0);
+          const ex = 215 + prog * 205;
+          const ey = 252 - prog * 12 + Math.sin(prog * Math.PI * 2 + time * 2) * 2;
+          drawElectron(ex, ey);
+        }
+
+        // Fe²⁺ löst sich aus der Anoden-Mulde und wandert im Bogen direkt in den Rostbelag!
+        for (let i = 0; i < 3; i++) {
+          const prog = streamProg(i, 3, 0.68);
+          const pos = quadPoint(prog, 196, 210, 255, 148, 310, 200);
+          const alpha = prog > 0.86 ? (1 - prog) / 0.14 : 1;
+          drawIon(pos.x, pos.y, 'Fe²⁺', '#FFF7ED', '#C2410C', 13.5, alpha);
+        }
+
+        // O₂ sinkt auf das edle Korn (Kathode), nimmt e⁻ auf und wandert als OH⁻ im Bogen in den Rostbelag!
+        for (let i = 0; i < 3; i++) {
+          const prog = streamProg(i, 3, 0.54, 0.16);
+          drawO2ToOH(
+            prog,
+            { x: 506, y: 126 },
+            { x: 456, y: 202 },
+            { x: 394, y: 150 },
+            { x: 344, y: 200 },
+            13.5
+          );
+        }
+
+        // Ortsfeste Klammern + Schilder
+        drawElectrodeZone(148, 244, 334, 198, 378, 'ANODE (−) · Oxidation am Fe', 'anode');
+        drawElectrodeZone(424, 528, 334, 466, 378, 'KATHODE (+) · Reduktion am C/Cu', 'cathode');
+      }
+
+      // Station 2: Lack & Kunststoff
+      function drawChapter2() {
+        const scratched = state.lackScratched;
+        drawWaterDrop(330, 200, 215, 122, 'Feuchte Luft / Wasser + O₂');
+
+        ctx.fillStyle = '#0F766E';
+        if (!scratched) {
+          ctx.fillRect(60, 200, 540, 22);
+        } else {
+          ctx.fillRect(60, 200, 242, 22);
+          ctx.fillRect(358, 200, 242, 22);
+          ctx.fillStyle = 'rgba(224, 242, 254, 0.92)';
+          ctx.fillRect(302, 200, 56, 22);
+        }
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Lackschicht (Barriere)', 76, 215);
+
+        drawMetalSlab(60, 222, 540, 105, 'Eisen (Fe)');
+
+        if (!scratched) {
+          for (let i = 0; i < 6; i++) {
+            const prog = streamProg(i, 6, 0.8);
+            const px = 175 + i * 62;
+            const bounce = Math.abs(Math.sin(prog * Math.PI)) * 64;
+            drawIon(px, 185 - bounce, i % 2 === 0 ? 'O₂' : 'H₂O', '#F8FAFC', '#475569');
+          }
+          drawPill(330, 374, 'Barriere geschlossen → Kein Stromkreis (keine Anode / Kathode)', '#F0FDFA', '#5EEAD4', '#0F766E');
+        } else {
+          // Unterrostung: Fraßmulde unter dem linken Lackrand, poröser Rost quillt im Kratzer auf
+          drawAnodePit(300, 222, 24, 12);
+          drawSurfaceZone(276, 324, 222, 'anode');
+          drawSurfaceZone(336, 376, 222, 'cathode');
+          drawPorousRustMound(328, 222, 24, 18, 'Unterrostung FeO(OH)', -46);
+
+          drawDashedGuide(292, 254, 362, 254, '#0284C7');
+          for (let i = 0; i < 2; i++) {
+            const prog = streamProg(i, 2, 0.85);
+            drawElectron(292 + prog * 70, 254);
+          }
+          {
+            const progFe = streamProg(0, 1, 0.65);
+            const posFe = quadPoint(progFe, 294, 214, 298, 160, 316, 206);
+            drawIon(posFe.x, posFe.y, 'Fe²⁺', '#FFF7ED', '#C2410C', 13, progFe > 0.86 ? (1 - progFe) / 0.14 : 1);
+
+            for (let i = 0; i < 2; i++) {
+              const progOH = streamProg(i, 2, 0.54, 0.22);
+              drawO2ToOH(
+                progOH,
+                { x: 422, y: 128 },
+                { x: 368, y: 210 },
+                { x: 356, y: 158 },
+                { x: 342, y: 206 },
+                12.5
+              );
+            }
+          }
+
+          drawElectrodeZone(276, 324, 335, 202, 378, 'ANODE (−) · Fe im Lackspalt', 'anode');
+          drawElectrodeZone(336, 376, 335, 460, 378, 'KATHODE (+) · O₂ am Kratzer', 'cathode');
+        }
+      }
+
+      // Station 3: Passivierung (Intakt / Selbstheilung-Teilchenmodell / Cl⁻ 3-Schritt-Zerlegung)
+      function drawChapter3Passivation() {
+        const mode = state.passMode;
+        drawWaterDrop(330, 200, 215, 122, mode === 'chloride' ? 'Elektrolyt mit Cl⁻ (Streusalz / Meerwasser)' : 'Luftsauerstoff O₂ + Feuchtigkeit');
+
+        drawMetalSlab(60, 220, 540, 107, 'Aluminium (Al) bzw. Edelstahl (Fe-Legierung mit > 10,5 % Cr)', '#64748B', '#94A3B8', '#FFFFFF');
+
+        if (mode === 'intact') {
+          ctx.fillStyle = '#CBD5E1';
+          ctx.fillRect(60, 200, 540, 20);
+          ctx.fillStyle = '#0F172A';
+          ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('Dichte Eigenoxidschicht (Al₂O₃ / Cr₂O₃)', 76, 214);
+
+          for (let i = 0; i < 5; i++) {
+            const prog = streamProg(i, 5, 0.8);
+            drawIon(190 + i * 70, 185 - Math.abs(Math.sin(prog * Math.PI)) * 60, 'O₂', '#F8FAFC', '#475569');
+          }
+          drawPill(330, 374, 'Porenfreie Oxidschicht isoliert — keine Anode / Kathode', '#F0FDFA', '#5EEAD4', '#0F766E');
+          return;
+        }
+
+        if (mode === 'heal') {
+          const elapsed = Math.max(0, state.animClock - state.healStart);
+
+          // Äußere intakte Schicht (Kratzer: 270..390 = 120 px breit)
+          ctx.fillStyle = '#CBD5E1';
+          ctx.fillRect(60, 200, 210, 20);
+          ctx.fillRect(390, 200, 210, 20);
+          ctx.fillStyle = '#0F172A';
+          ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('Passivschicht (Cr₂O₃ / Al₂O₃)', 76, 214);
+
+          ctx.fillStyle = '#475569';
+          ctx.font = '500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Modell am Beispiel Chrom im Edelstahl (Aluminium analog)', 330, 118);
+
+          const slotX = [285, 315, 345, 375];
+          const order = [0, 3, 1, 2];
+          let allDone = true;
+
+          slotX.forEach((x, idx) => {
+            const rank = order.indexOf(idx);
+            const s = 600 + rank * 700;
+            const k = Math.max(0, Math.min(1, (elapsed - s) / 1600));
+            if (k < 1) allDone = false;
+
+            if (k < 0.45) {
+              // Cr-Atom liegt an der frischen Metalloberfläche frei; O₂ nähert sich von oben
+              drawIon(x, 232, 'Cr', '#CBD5E1', '#334155', 12);
+              if (k > 0) {
+                const p = k / 0.45;
+                drawIon(x, 128 + p * 58, 'O₂', '#F8FAFC', '#475569', 12);
+              }
+            } else if (k < 0.62) {
+              // Elektronenübergang: Cr → Cr³⁺ + 3 e⁻ und O₂ → O²⁻
+              drawIon(x, 232, 'Cr³⁺', '#FFF7ED', '#C2410C', 12);
+              drawIon(x, 190, 'O²⁻', '#F0FDFA', '#0F766E', 12);
+              drawDashedGuide(x + 14, 226, x + 14, 196, '#0284C7');
+              ctx.save();
+              ctx.fillStyle = '#0284C7';
+              ctx.font = '700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+              ctx.textAlign = 'left';
+              ctx.fillText('e⁻', x + 18, 215);
+              if (rank === 0) {
+                ctx.textAlign = 'right';
+                ctx.fillText('Cr gibt e⁻ an O₂ ab', x - 16, 162);
+              }
+              ctx.restore();
+            } else if (k < 0.82) {
+              // Cr³⁺ und O²⁻ bewegen sich aufeinander zu (Abstand >= 24 px)
+              const p = (k - 0.62) / 0.2;
+              drawIon(x, 232 - p * 10, 'Cr³⁺', '#FFF7ED', '#C2410C', 12);
+              drawIon(x, 190 + p * 8, 'O²⁻', '#F0FDFA', '#0F766E', 12);
+            } else {
+              // Neue Oxid-Kachel wächst ein; leichte Delle im Metall zeigt Metallverbrauch
+              const alpha = Math.min(1, (k - 0.82) / 0.18);
+              ctx.save();
+              ctx.globalAlpha = alpha;
+              ctx.fillStyle = '#5EEAD4';
+              ctx.fillRect(x - 15, 200, 30, 20);
+              ctx.fillStyle = '#475569';
+              ctx.beginPath();
+              ctx.ellipse(x, 224, 12, 4, 0, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
+          });
+
+          if (allDone) {
+            ctx.fillStyle = '#0F766E';
+            ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('neues Cr₂O₃ = Cr³⁺ (aus dem Metall) + O²⁻ (aus O₂)', 330, 188);
+            drawPill(330, 374, 'Schicht geschlossen (erneut klicken zum Wiederholen)', '#F0FDFA', '#5EEAD4', '#0F766E');
+          } else {
+            drawPill(330, 374, 'Selbstheilung: Metall + O₂ → Oxid (Teilchenmodell)', '#F0FDFA', '#5EEAD4', '#0F766E');
+          }
+          return;
+        }
+
+        // Chloride-Modus: 3 anklickbare Schritte (Vorschlag 3)
+        if (state.clStep === 1) {
+          // ① Schicht-Angriff
+          ctx.fillStyle = '#CBD5E1';
+          ctx.fillRect(60, 200, 540, 20);
+          ctx.fillStyle = 'rgba(253, 186, 116, 0.8)';
+          ctx.fillRect(300, 200, 60, 20);
+
+          ctx.fillStyle = '#0F172A';
+          ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('Passivschicht (Cr₂O₃ / Al₂O₃)', 76, 214);
+
+          ctx.fillStyle = '#9A3412';
+          ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('angegriffene Stelle', 330, 192);
+
+          // Cl⁻ greifen an zwei Spuren (x=300 und x=360) an
+          [300, 360].forEach((cx, lane) => {
+            for (let i = 0; i < 2; i++) {
+              const prog = streamProg(i, 2, 0.7, lane * 0.25);
+              drawIon(cx, 110 + prog * 76, 'Cl⁻', '#FFF7ED', '#C2410C', 12, prog > 0.88 ? (1 - prog) / 0.12 : 1);
+            }
+          });
+
+          // Gelöste Metall-Ionen lösen sich aus der angegriffenen Oxidstelle
+          const progAl = streamProg(0, 1, 0.65, 0.1);
+          drawIon(330, 196 - progAl * 84, 'Al³⁺', '#FFF7ED', '#9A3412', 12, progAl > 0.85 ? (1 - progAl) / 0.15 : 1);
+
+          ctx.fillStyle = '#9A3412';
+          ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('lösliche Chlorid-Komplexe', 380, 140);
+
+          drawPill(330, 374, '① Cl⁻ löst Oxid-Bausteine heraus → Pore entsteht', '#FFF7ED', '#FDBA74', '#9A3412');
+          return;
+        }
+
+        if (state.clStep === 2) {
+          // ② Heilung blockiert
+          ctx.fillStyle = '#CBD5E1';
+          ctx.fillRect(60, 200, 240, 20);
+          ctx.fillRect(360, 200, 240, 20);
+          ctx.fillStyle = 'rgba(224, 242, 254, 0.92)';
+          ctx.fillRect(300, 200, 60, 20);
+
+          ctx.fillStyle = '#0F172A';
+          ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('Offene Pore in der Schicht', 76, 214);
+
+          drawAnodePit(330, 220, 26, 9);
+
+          // Zwei Cl⁻ besetzen die Pore (Abstand 48 px)
+          const osc = Math.sin(masterPhase * 12) * 3;
+          drawIon(306, 206 + osc, 'Cl⁻', '#FFF7ED', '#C2410C', 12);
+          drawIon(354, 206 - osc, 'Cl⁻', '#FFF7ED', '#C2410C', 12);
+
+          // Al³⁺ steigt in der Mitte auf
+          const progAl = streamProg(0, 1, 0.65, 0.2);
+          drawIon(330, 214 - progAl * 94, 'Al³⁺', '#FFF7ED', '#9A3412', 12, progAl > 0.86 ? (1 - progAl) / 0.14 : 1);
+
+          // O₂ nähert sich von links oben und prallt an der Cl⁻-gefüllten Pore ab
+          const progO2 = streamProg(0, 1, 0.68);
+          const bounce = Math.sin(progO2 * Math.PI);
+          drawIon(250 + bounce * 38, 120 + bounce * 62, 'O₂', '#F8FAFC', '#475569', 12);
+          ctx.fillStyle = '#C2410C';
+          ctx.font = '700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText('✕ kein neues Oxid', 262, 196);
+
+          drawPill(330, 374, '② Cl⁻ besetzen die Pore → O₂ kann die Lücke nicht mehr schließen', '#FFF7ED', '#FDBA74', '#9A3412');
+          return;
+        }
+
+        // ③ Tiefer Lochfraß (Lokalelement: kleine Anode im Loch, große Kathode außen)
+        ctx.fillStyle = '#CBD5E1';
+        ctx.fillRect(60, 200, 240, 20);
+        ctx.fillRect(360, 200, 240, 20);
+        ctx.fillStyle = 'rgba(224, 242, 254, 0.92)';
+        ctx.fillRect(300, 200, 60, 20);
+
+        ctx.fillStyle = '#0F172A';
+        ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Aufgebrochene Oxidschicht', 76, 214);
+
+        drawAnodePit(330, 220, 28, 18);
+        drawSurfaceZone(300, 360, 220, 'anode');
+        drawSurfaceZone(375, 505, 200, 'cathode');
+
+        drawDashedGuide(336, 254, 440, 226, '#0284C7');
+        for (let i = 0; i < 4; i++) {
+          const prog = streamProg(i, 4, 0.95);
+          drawElectron(336 + prog * 104, 254 - prog * 28);
+        }
+        for (let i = 0; i < 2; i++) {
+          const prog = streamProg(i, 2, 0.65);
+          drawIon(312, 112 + prog * 92, 'Cl⁻', '#FFF7ED', '#C2410C', 13, prog > 0.88 ? (1 - prog) / 0.12 : 1);
+        }
+        for (let i = 0; i < 2; i++) {
+          const prog = streamProg(i, 2, 0.65, 0.25);
+          drawIon(348, 210 - prog * 92, 'Al³⁺', '#FFF7ED', '#9A3412', 13, prog > 0.88 ? (1 - prog) / 0.12 : 1);
+        }
+        for (let i = 0; i < 2; i++) {
+          const prog = streamProg(i, 2, 0.54, 0.15);
+          drawO2ToOH(
+            prog,
+            { x: 486, y: 122 },
+            { x: 448, y: 187 },
+            { x: 422, y: 154 },
+            { x: 402, y: 122 },
+            13
+          );
+        }
+
+        drawElectrodeZone(300, 360, 335, 205, 378, 'ANODE (−) · winziges Loch', 'anode');
+        drawElectrodeZone(375, 505, 335, 462, 378, 'KATHODE (+) · große Fläche', 'cathode');
+      }
+
+      // Station 4: Weißblech vs. Verzinken (Einzelansicht & Nebeneinander)
+      function drawSingleCoating(x0, w, isZn, scratched, compactLabels) {
+        const cx = x0 + w / 2;
+        const coatColor = isZn ? '#94A3B8' : '#CBD5E1';
+        const coatName = isZn
+          ? (compactLabels ? 'Verzinkt (Zn, −0,76 V)' : 'Zink-Überzug (Zn, E° = −0,76 V · unedler)')
+          : (compactLabels ? 'Weißblech (Sn, −0,14 V)' : 'Zinn-Überzug (Sn, E° = −0,14 V · edler)');
+
+        if (compactLabels) {
+          ctx.fillStyle = '#0F172A';
+          ctx.font = '700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(coatName, cx, 24);
+        }
+
+        drawWaterDrop(cx, 196, compactLabels ? 125 : 210, compactLabels ? 92 : 120, compactLabels ? 'H₂O + O₂' : 'Elektrolyt (Wasser + O₂)');
+
+        const gapW = compactLabels ? 46 : 64;
+        const sideW = (w - gapW) / 2;
+
+        ctx.fillStyle = coatColor;
+        if (!scratched) {
+          ctx.fillRect(x0, 196, w, 22);
+        } else {
+          // Bei Zn zeigen leicht abgeschrägte Innenkanten den langsamen Verbrauch der Zinkschicht
+          const znWear = isZn ? 5 : 0;
+          ctx.fillRect(x0, 196, sideW - znWear, 22);
+          ctx.fillRect(x0 + sideW + gapW + znWear, 196, sideW - znWear, 22);
+          ctx.fillStyle = 'rgba(224, 242, 254, 0.92)';
+          ctx.fillRect(x0 + sideW - znWear, 196, gapW + znWear * 2, 22);
+        }
+
+        if (!compactLabels) {
+          ctx.fillStyle = '#0F172A';
+          ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(coatName, x0 + 16, 211);
+        }
+
+        drawMetalSlab(x0, 218, w, 104, compactLabels ? 'Eisen (Fe, −0,44 V)' : 'Eisen (Fe, E° = −0,44 V)');
+
+        if (!scratched) {
+          const n = compactLabels ? 3 : 5;
+          for (let i = 0; i < n; i++) {
+            const prog = streamProg(i, n, 0.8);
+            const px = compactLabels ? cx - 60 + i * 60 : x0 + 110 + i * 80;
+            drawIon(px, 181 - Math.abs(Math.sin(prog * Math.PI)) * 56, 'O₂', '#F8FAFC', '#475569');
+          }
+          return;
+        }
+
+        const leftZoneStart = compactLabels ? x0 + 18 : x0 + 55;
+        const leftZoneEnd = x0 + sideW - 4;
+        const rightZoneStart = x0 + sideW + gapW + 4;
+        const rightZoneEnd = compactLabels ? x0 + w - 18 : x0 + w - 55;
+
+        drawSurfaceZone(leftZoneStart, leftZoneEnd, 196, isZn ? 'anode' : 'cathode');
+        drawSurfaceZone(rightZoneStart, rightZoneEnd, 196, isZn ? 'anode' : 'cathode');
+        drawSurfaceZone(x0 + sideW, x0 + sideW + gapW, 218, isZn ? 'cathode' : 'anode');
+
+        const span = compactLabels ? 96 : 165;
+        if (!isZn) {
+          // Weißblech (Sn): Tiefe Fraßmulde im Eisen + poröser Rost an den Kratzerrändern
+          const rustOff = compactLabels ? 27 : 38;
+          drawAnodePit(cx, 218, compactLabels ? 19 : 28, 16);
+          drawPorousRustMound(cx - rustOff, 196, 14, 12, '');
+          drawPorousRustMound(cx + rustOff, 196, 14, 12, compactLabels ? '' : 'Rost FeO(OH)', -32);
+
+          drawDashedGuide(cx - 10, 242, cx - span, 208, '#0284C7');
+          drawDashedGuide(cx + 10, 242, cx + span, 208, '#0284C7');
+
+          for (let i = 0; i < 3; i++) {
+            const prog = streamProg(i, 3, 1.0);
+            drawElectron(cx - (10 + prog * (span - 10)), 242 - prog * 34);
+            drawElectron(cx + (10 + prog * (span - 10)), 242 - prog * 34);
+          }
+          for (let i = 0; i < 2; i++) {
+            const prog = streamProg(i, 2, 0.68, i * 0.15);
+            const dir = i === 0 ? -1 : 1;
+            const pos = quadPoint(prog, cx + dir * 13, 212, cx + dir * 15, 164, cx + dir * (rustOff - 13), 190);
+            drawIon(pos.x, pos.y, 'Fe²⁺', '#FFF7ED', '#C2410C', 12.5, prog > 0.86 ? (1 - prog) / 0.14 : 1);
+          }
+          for (let s = 0; s < 2; s++) {
+            const dir = s === 0 ? -1 : 1;
+            for (let i = 0; i < 2; i++) {
+              const prog = streamProg(i, 2, 0.52, s * 0.25);
+              drawO2ToOH(
+                prog,
+                { x: cx + dir * (span + 4), y: 132 },
+                { x: cx + dir * (span - 14), y: 184 },
+                { x: cx + dir * (span * 0.62), y: 152 },
+                { x: cx + dir * (rustOff + 14), y: 188 },
+                12.5
+              );
+            }
+          }
+        } else {
+          // Verzinkt (Zn): Eisen im Kratzer bleibt völlig glatt & rostfrei! O₂ wird am Eisen zu OH⁻ reduziert
+          drawDashedGuide(cx - span, 208, cx - 10, 246, '#0284C7');
+          drawDashedGuide(cx + span, 208, cx + 10, 246, '#0284C7');
+
+          for (let i = 0; i < 3; i++) {
+            const prog = streamProg(i, 3, 1.0);
+            const sxL = cx - span, exL = cx - 10;
+            const sxR = cx + span, exR = cx + 10;
+            drawElectron(sxL + (exL - sxL) * prog, 208 + prog * 38);
+            drawElectron(sxR + (exR - sxR) * prog, 208 + prog * 38);
+          }
+          for (let i = 0; i < 2; i++) {
+            const prog = streamProg(i, 2, 0.72);
+            const dir = i === 0 ? -1 : 1;
+            drawIon(cx + dir * (compactLabels ? 58 : 84), 184 - prog * 52, 'Zn²⁺', '#F1F5F9', '#475569', 13, prog > 0.86 ? (1 - prog) / 0.14 : 1);
+          }
+          const vSpread = compactLabels ? 21 : 26;
+          for (let i = 0; i < 2; i++) {
+            const prog = streamProg(i, 2, 0.54, 0.15);
+            drawO2ToOH(
+              prog,
+              { x: cx - vSpread, y: 128 },
+              { x: cx, y: 205 },
+              { x: cx + vSpread * 0.65, y: 166 },
+              { x: cx + vSpread, y: 128 },
+              12.5
+            );
+          }
+        }
+
+        if (compactLabels) {
+          drawElectrodeZone(leftZoneStart, leftZoneEnd, 186, x0 + 78, 66, isZn ? 'ANODE (−): Zn' : 'KATHODE (+): Sn', isZn ? 'anode' : 'cathode');
+          drawElectrodeZone(x0 + sideW, x0 + sideW + gapW, 332, cx, 378, isZn ? 'KATHODE (+): Fe geschützt' : 'ANODE (−): Fe rostet!', isZn ? 'cathode' : 'anode');
+        } else {
+          drawElectrodeZone(x0 + 55, x0 + 215, 332, 140, 378, isZn ? 'ANODE (−) · Zink' : 'KATHODE (+) · Zinn', isZn ? 'anode' : 'cathode');
+          drawElectrodeZone(x0 + sideW, x0 + sideW + gapW, 332, 330, 378, isZn ? 'KATHODE (+) · Eisen!' : 'ANODE (−) · Eisen!', isZn ? 'cathode' : 'anode');
+          drawElectrodeZone(x0 + 325, x0 + 485, 332, 520, 378, isZn ? 'ANODE (−) · Zink' : 'KATHODE (+) · Zinn', isZn ? 'anode' : 'cathode');
+        }
+      }
+
+      function drawChapter4(modeOverride, scratchedOverride) {
+        const mode = modeOverride || state.coatMode;
+        const scratched = scratchedOverride !== undefined ? scratchedOverride : state.coatScratched;
+
+        if (mode === 'both') {
+          ctx.strokeStyle = '#CBD5E1';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(W / 2, 14);
+          ctx.lineTo(W / 2, 396);
+          ctx.stroke();
+
+          drawSingleCoating(26, 286, false, scratched, true);
+          drawSingleCoating(348, 286, true, scratched, true);
+
+          if (!scratched) {
+            drawPill(330, 374, 'Beide Überzüge geschlossen — keine Anode / keine Kathode', '#F0FDFA', '#5EEAD4', '#0F766E');
+          }
+          return;
+        }
+
+        const isZn = mode === 'zn';
+        drawSingleCoating(60, 540, isZn, scratched, false);
+        if (!scratched) {
+          drawPill(330, 374, 'Überzug geschlossen — keine Anode / keine Kathode', '#F0FDFA', '#5EEAD4', '#0F766E');
+        }
+      }
+
+      // Station 5: Opferanode (Mg)
+      function drawChapter5(connectedOverride) {
+        const on = connectedOverride !== undefined ? connectedOverride : state.anodeConnected;
+
+        // Meerwasser
+        ctx.fillStyle = 'rgba(224, 242, 254, 0.56)';
+        ctx.fillRect(42, 92, 576, 152);
+        ctx.fillStyle = '#475569';
+        ctx.font = '500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Elektrolyt (Meerwasser mit O₂)', 56, 112);
+
+        // Ursprungskontur Mg-Anode (zeigt Verbrauch bei aktivem Schutz)
+        ctx.save();
+        ctx.strokeStyle = '#94A3B8';
+        ctx.setLineDash([4, 4]);
+        ctx.strokeRect(72, 152, 102, 74);
+        ctx.restore();
+
+        // Opferanode
+        const shrink = on ? 10 : 0;
+        ctx.fillStyle = '#94A3B8';
+        ctx.fillRect(72 + shrink, 152 + shrink / 2, 102 - shrink * 2, 74 - shrink);
+        if (on) {
+          ctx.strokeStyle = '#EA580C';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(72 + shrink, 152 + shrink / 2, 102 - shrink * 2, 74 - shrink);
+        }
+        ctx.fillStyle = '#0F172A';
+        ctx.font = '700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Mg-Block', 123, 193);
+
+        // Stahlbauteil
+        drawMetalSlab(260, 165, 336, 125, 'Stahlbauteil / Schiffsrumpf (Fe)');
+
+        // Elektrischer Leiter
+        ctx.strokeStyle = on ? '#0F766E' : '#CBD5E1';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(123, 152);
+        ctx.lineTo(123, 54);
+        ctx.lineTo(428, 54);
+        ctx.lineTo(428, 165);
+        ctx.stroke();
+
+        if (!on) {
+          ctx.fillStyle = '#FAFAFA';
+          ctx.fillRect(250, 42, 44, 24);
+          ctx.strokeStyle = '#C2410C';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(250, 54);
+          ctx.lineTo(268, 40);
+          ctx.moveTo(278, 54);
+          ctx.lineTo(294, 54);
+          ctx.stroke();
+
+          // Lokalelement direkt auf dem ungeschützten Schiffsrumpf mit Fraßmulde & echtem Rostbelag
+          drawAnodePit(356, 165, 30, 13, 'rgba(224, 242, 254, 0.95)');
+          drawSurfaceZone(322, 390, 165, 'anode');
+          drawSurfaceZone(478, 550, 165, 'cathode');
+          drawPorousRustMound(434, 165, 26, 18, 'Rost FeO(OH)', -34);
+          drawCurvedDiffusionGuide(356, 158, 392, 126, 422, 154, '#C2410C');
+          drawCurvedDiffusionGuide(510, 158, 475, 126, 446, 154, '#0F766E');
+
+          drawDashedGuide(365, 200, 505, 200, '#0284C7');
+          for (let i = 0; i < 3; i++) {
+            const prog = streamProg(i, 3, 0.95);
+            drawElectron(365 + prog * 140, 200);
+          }
+          for (let i = 0; i < 2; i++) {
+            const prog = streamProg(i, 2, 0.72);
+            const pos = quadPoint(prog, 356, 158, 390, 124, 420, 155);
+            drawIon(pos.x, pos.y, 'Fe²⁺', '#FFF7ED', '#C2410C', 13, prog > 0.86 ? (1 - prog) / 0.14 : 1);
+          }
+          for (let i = 0; i < 2; i++) {
+            const prog = streamProg(i, 2, 0.54, 0.22);
+            drawO2ToOH(
+              prog,
+              { x: 544, y: 106 },
+              { x: 512, y: 154 },
+              { x: 478, y: 122 },
+              { x: 448, y: 155 },
+              13
+            );
+          }
+
+          drawPill(123, 376, 'Mg isoliert (stromlos)', '#F8FAFC', '#CBD5E1', '#64748B');
+          drawElectrodeZone(322, 390, 304, 345, 376, 'ANODE (−) am Fe', 'anode');
+          drawElectrodeZone(478, 550, 304, 520, 376, 'KATHODE (+) am Fe', 'cathode');
+          return;
+        }
+
+        drawSurfaceZone(260, 596, 165, 'cathode');
+        ctx.fillStyle = '#0F766E';
+        ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('e⁻-Fluss über Leiter: Anode (−) → Kathode (+)', 275, 34);
+
+        for (let i = 0; i < 6; i++) {
+          const prog = streamProg(i, 6, 0.9);
+          let ex, ey;
+          if (prog < 0.22) {
+            const k = prog / 0.22;
+            ex = 123;
+            ey = 152 - k * 98;
+          } else if (prog < 0.78) {
+            const k = (prog - 0.22) / 0.56;
+            ex = 123 + k * 305;
+            ey = 54;
+          } else {
+            const k = (prog - 0.78) / 0.22;
+            ex = 428;
+            ey = 54 + k * 111;
+          }
+          drawElectron(ex, ey);
+        }
+
+        for (let i = 0; i < 3; i++) {
+          const prog = streamProg(i, 3, 0.68);
+          const yLane = 160 + i * 28;
+          drawIon(176 + prog * 58, yLane - prog * 20, 'Mg²⁺', '#F1F5F9', '#475569', 13, prog > 0.86 ? (1 - prog) / 0.14 : 1);
+        }
+        [362, 502].forEach((siteX, s) => {
+          for (let i = 0; i < 2; i++) {
+            const prog = streamProg(i, 2, 0.54, s * 0.25);
+            drawO2ToOH(
+              prog,
+              { x: siteX - 26, y: 104 },
+              { x: siteX, y: 152 },
+              { x: siteX + 14, y: 128 },
+              { x: siteX + 28, y: 104 },
+              13
+            );
+          }
+        });
+
+        drawElectrodeZone(72, 174, 304, 152, 376, 'ANODE (−) · Mg-Opferanode', 'anode');
+        drawElectrodeZone(260, 596, 304, 442, 376, 'KATHODE (+) · Stahl geschützt', 'cathode');
+      }
+
+      // Station 6: Fremdstromschutz
+      function drawChapter6() {
+        const on = state.iccpOn;
+
+        ctx.fillStyle = 'rgba(226, 232, 240, 0.55)';
+        ctx.fillRect(42, 102, 576, 192);
+        ctx.fillStyle = '#475569';
+        ctx.font = '500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Feuchtes Erdreich (Ionenleiter)', 56, 122);
+
+        // Inerte Hilfsanode links
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(88, 170, 68, 86);
+        if (on) {
+          ctx.strokeStyle = '#EA580C';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(88, 170, 68, 86);
+        }
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Inerte', 122, 206);
+        ctx.fillText('Elektrode', 122, 223);
+
+        drawMetalSlab(290, 184, 294, 96, 'Stahl-Pipeline (Fe)');
+
+        // Leitungen + Gleichrichter
+        ctx.strokeStyle = on ? '#0F766E' : '#CBD5E1';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(122, 170);
+        ctx.lineTo(122, 54);
+        ctx.lineTo(437, 54);
+        ctx.lineTo(437, 184);
+        ctx.stroke();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(226, 33, 108, 42);
+        ctx.strokeStyle = on ? '#0F766E' : '#94A3B8';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(226, 33, 108, 42);
+        ctx.fillStyle = '#0F172A';
+        ctx.font = '700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('+   DC   −', 280, 58);
+
+        if (!on) {
+          drawAnodePit(368, 184, 28, 12, 'rgba(226, 232, 240, 0.96)');
+          drawSurfaceZone(336, 400, 184, 'anode');
+          drawSurfaceZone(486, 554, 184, 'cathode');
+          drawPorousRustMound(444, 184, 24, 16, 'Rost FeO(OH)', -32);
+          drawCurvedDiffusionGuide(368, 176, 404, 145, 434, 174, '#C2410C');
+          drawCurvedDiffusionGuide(518, 176, 484, 145, 454, 174, '#0F766E');
+
+          drawDashedGuide(378, 218, 510, 218, '#0284C7');
+          for (let i = 0; i < 3; i++) {
+            const prog = streamProg(i, 3, 0.95);
+            drawElectron(378 + prog * 132, 218);
+          }
+          for (let i = 0; i < 2; i++) {
+            const prog = streamProg(i, 2, 0.72);
+            const pos = quadPoint(prog, 368, 176, 404, 143, 434, 174);
+            drawIon(pos.x, pos.y, 'Fe²⁺', '#FFF7ED', '#C2410C', 13, prog > 0.86 ? (1 - prog) / 0.14 : 1);
+          }
+          for (let i = 0; i < 2; i++) {
+            const prog = streamProg(i, 2, 0.54, 0.22);
+            drawO2ToOH(
+              prog,
+              { x: 548, y: 126 },
+              { x: 518, y: 172 },
+              { x: 484, y: 142 },
+              { x: 454, y: 174 },
+              13
+            );
+          }
+
+          drawPill(122, 376, 'Hilfsanode stromlos', '#F8FAFC', '#CBD5E1', '#64748B');
+          drawElectrodeZone(336, 400, 304, 355, 376, 'ANODE (−) am Rohr', 'anode');
+          drawElectrodeZone(486, 554, 304, 525, 376, 'KATHODE (+) am Rohr', 'cathode');
+          return;
+        }
+
+        drawSurfaceZone(290, 584, 184, 'cathode');
+
+        // Elektronen gleichmäßig vom Minuspol (334,54) in Pipeline (437,54 -> 437,184)
+        for (let i = 0; i < 4; i++) {
+          const prog = streamProg(i, 4, 0.95);
+          const ex = prog < 0.45 ? 334 + (prog / 0.45) * 103 : 437;
+          const ey = prog < 0.45 ? 54 : 54 + ((prog - 0.45) / 0.55) * 130;
+          drawElectron(ex, ey);
+        }
+        // Elektronen gleichmäßig von Hilfsanode (122,170 -> 122,54 -> 226,54)
+        for (let i = 0; i < 4; i++) {
+          const prog = streamProg(i, 4, 0.95, 0.12);
+          const ex = prog < 0.55 ? 122 : 122 + ((prog - 0.55) / 0.45) * 104;
+          const ey = prog < 0.55 ? 170 - (prog / 0.55) * 116 : 54;
+          drawElectron(ex, ey);
+        }
+
+        // An der inerten Hilfsanode (+) wird H₂O zu O₂ oxidiert
+        for (let i = 0; i < 2; i++) {
+          const prog = streamProg(i, 2, 0.54, 0.1);
+          if (prog < 0.44) {
+            const k = prog / 0.44;
+            drawIon(198 - k * 32, 238 - k * 26, 'H₂O', '#F8FAFC', '#64748B', 13);
+          } else {
+            const k = (prog - 0.44) / 0.56;
+            const alpha = k > 0.85 ? (1 - k) / 0.15 : 1;
+            drawIon(166 + k * 34, 212 - k * 74, 'O₂', '#F8FAFC', '#475569', 13, alpha);
+          }
+        }
+        // An der Pipeline (−, Kathode) wird O₂ zu OH⁻ reduziert
+        [375, 510].forEach((siteX, s) => {
+          for (let i = 0; i < 2; i++) {
+            const prog = streamProg(i, 2, 0.54, s * 0.25);
+            drawO2ToOH(
+              prog,
+              { x: siteX - 26, y: 122 },
+              { x: siteX, y: 171 },
+              { x: siteX + 14, y: 146 },
+              { x: siteX + 28, y: 122 },
+              13
+            );
+          }
+        });
+
+        drawElectrodeZone(88, 156, 304, 152, 376, 'ANODE (+) · Hilfsanode (Ox.)', 'anode');
+        drawElectrodeZone(290, 584, 304, 445, 376, 'KATHODE (−) · Pipeline geschützt', 'cathode');
+      }
+
+      // Weiche Überblendung (240 ms) beim Wechsel zwischen Stationen/Zuständen
+      const snapCanvas = document.createElement('canvas');
+      snapCanvas.width = W * DPR;
+      snapCanvas.height = H * DPR;
+      const snapCtx = typeof snapCanvas.getContext === 'function' ? snapCanvas.getContext('2d') : null;
+      let fadeStart = -1000;
+      const FADE_MS = 240;
+
+      function captureCrossfade() {
+        if (!snapCtx || typeof snapCtx.drawImage !== 'function') return;
+        snapCtx.save();
+        snapCtx.setTransform(1, 0, 0, 1, 0, 0);
+        snapCtx.fillStyle = '#FAFAFA';
+        snapCtx.fillRect(0, 0, W * DPR, H * DPR);
+        try {
+          snapCtx.drawImage(canvas, 0, 0);
+          fadeStart = performance.now();
+        } catch (_) {}
+        snapCtx.restore();
+      }
+
+      function render(now) {
+        const dt = state.lastFrame ? Math.min(now - state.lastFrame, 50) : 16;
+        state.lastFrame = now;
+        if (!state.paused) {
+          const mult = state.slowMo ? 0.38 : 1;
+          state.animClock += dt * mult;
+          masterPhase = (masterPhase + 0.0042 * mult) % 1000;
+        }
+        const t = now * 0.001;
+        ctx.clearRect(0, 0, W, H);
+
+        if (state.chapter === 1) drawChapter1(t);
+        else if (state.chapter === 2) drawChapter2();
+        else if (state.chapter === 3) drawChapter3Passivation();
+        else if (state.chapter === 4) drawChapter4();
+        else if (state.chapter === 5) drawChapter5();
+        else if (state.chapter === 6) drawChapter6();
+        else if (state.chapter === 7) drawChapter4('zn', true);
+        else drawChapter5(true);
+
+        if (snapCtx && now - fadeStart < FADE_MS && typeof ctx.drawImage === 'function') {
+          const p = Math.max(0, (now - fadeStart) / FADE_MS);
+          ctx.save();
+          ctx.globalAlpha = Math.pow(1 - p, 1.6);
+          ctx.drawImage(snapCanvas, 0, 0, W, H);
+          ctx.restore();
+        }
+
+        requestAnimationFrame(render);
+      }
+
+      // Scroll-Tracking & klebrige Bühnen-Position
+      const siteHeader = document.getElementById('site-header');
+      const stagePanel = document.getElementById('stage-panel');
+      const stageTitle = document.getElementById('stage-title');
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+      const trackedSections = Array.from(document.querySelectorAll('[data-chapter]')).filter(
+        (el) => el.tagName === 'SECTION'
+      );
+      let manualLockUntil = 0;
+      let flashTimer = null;
+
+      function flashStageTitle() {
+        stageTitle.classList.add('flash');
+        if (flashTimer) clearTimeout(flashTimer);
+        flashTimer = setTimeout(() => stageTitle.classList.remove('flash'), 350);
+      }
+
+      function updateStickyOffset() {
+        const h = siteHeader.offsetHeight;
+        stagePanel.style.top = (window.innerWidth < 768 ? h : h + 16) + 'px';
+      }
+
+      function setChapter(num, lockScrollMs = 0) {
+        if (lockScrollMs > 0) {
+          manualLockUntil = performance.now() + lockScrollMs;
+        }
+        if (state.chapter === num) return;
+        captureCrossfade();
+        state.chapter = num;
+
+        navLinks.forEach((el) => {
+          el.classList.toggle('active', Number(el.dataset.chapter) === num);
+        });
+        trackedSections.forEach((sec) => {
+          sec.classList.toggle('is-active', Number(sec.dataset.chapter) === num);
+        });
+
+        document.getElementById('scroll-progress').style.width = Math.round((num / 8) * 100) + '%';
+        updateMetaUI();
+        flashStageTitle();
+      }
+
+      function updateChapterFromScroll() {
+        if (performance.now() < manualLockUntil) return;
+        const isNarrow = window.innerWidth < 768;
+
+        if (isNarrow) {
+          const refY = stagePanel.getBoundingClientRect().bottom + 36;
+          let activeNum = 1;
+          for (const sec of trackedSections) {
+            if (sec.getBoundingClientRect().top <= refY) {
+              activeNum = Number(sec.dataset.chapter);
+            }
+          }
+          setChapter(activeNum);
+          return;
+        }
+
+        // Ab 768px: Prüfe zuerst Vollbreiten-Abschnitte 7 & 8 unterhalb des Scrolly-Grids
+        const vh = window.innerHeight;
+        const sec7 = document.getElementById('kap-7');
+        const sec8 = document.getElementById('kap-8');
+        if (sec8 && sec8.getBoundingClientRect().top <= vh * 0.55) {
+          setChapter(8);
+          return;
+        }
+        if (sec7 && sec7.getBoundingClientRect().top <= vh * 0.58) {
+          setChapter(7);
+          return;
+        }
+
+        // Für Station 1–6: Wähle das Kapitel, das direkt auf Höhe der Bühnen-Mitte liegt
+        const stageRect = stagePanel.getBoundingClientRect();
+        const focusY = Math.min(vh * 0.46, stageRect.top + Math.min(stageRect.height, vh - stageRect.top) * 0.42);
+
+        let bestNum = state.chapter <= 6 ? state.chapter : 6;
+        let bestScore = Infinity;
+
+        for (const sec of trackedSections) {
+          const num = Number(sec.dataset.chapter);
+          if (num > 6) continue;
+          const r = sec.getBoundingClientRect();
+          const mid = (r.top + r.bottom) * 0.5;
+          // Wenn focusY direkt im Kapitel liegt: sehr kleiner Score (Mitte entscheidet sanft)
+          let dist;
+          if (focusY >= r.top && focusY <= r.bottom) {
+            dist = Math.abs(mid - focusY) * 0.15;
+          } else if (focusY < r.top) {
+            dist = (r.top - focusY) + 40;
+          } else {
+            dist = (focusY - r.bottom) + 40;
+          }
+          if (dist < bestScore) {
+            bestScore = dist;
+            bestNum = num;
+          }
+        }
+        setChapter(bestNum);
+      }
+
+      // Klick auf ein inaktives Kapitel aktiviert dessen Bühnenansicht ebenfalls sofort
+      trackedSections.forEach((sec) => {
+        const num = Number(sec.dataset.chapter);
+        if (num <= 6) {
+          sec.addEventListener('click', () => {
+            if (state.chapter !== num) {
+              setChapter(num, 450);
+            }
+          });
+        }
+      });
+
+      let scrollTicking = false;
+      window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(() => {
+            scrollTicking = false;
+            updateChapterFromScroll();
+          });
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        updateStickyOffset();
+        updateChapterFromScroll();
+      });
+
+      navLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          setChapter(Number(link.dataset.chapter), 750);
+        });
+      });
+
+      // Schalter-Hilfsfunktionen
+      function setPressedGroup(ids, activeId) {
+        ids.forEach((id) => {
+          document.getElementById(id).setAttribute('aria-pressed', String(id === activeId));
+        });
+      }
+
+      // Station 1: Ursache für Lokalelement (Einschluss vs. Evans-Tropfen)
+      document.getElementById('btn-ch1-inclusion').addEventListener('click', () => {
+        state.ch1Mode = 'inclusion';
+        setPressedGroup(['btn-ch1-inclusion', 'btn-ch1-evans'], 'btn-ch1-inclusion');
+        setChapter(1, 500);
+        updateMetaUI();
+        flashStageTitle();
+      });
+      document.getElementById('btn-ch1-evans').addEventListener('click', () => {
+        state.ch1Mode = 'evans';
+        setPressedGroup(['btn-ch1-inclusion', 'btn-ch1-evans'], 'btn-ch1-evans');
+        setChapter(1, 500);
+        updateMetaUI();
+        flashStageTitle();
+      });
+
+      // Station 2: Lack
+      document.getElementById('btn-lack-intact').addEventListener('click', () => {
+        state.lackScratched = false;
+        setPressedGroup(['btn-lack-intact', 'btn-lack-scratch'], 'btn-lack-intact');
+        setChapter(2, 500);
+        updateMetaUI();
+        flashStageTitle();
+      });
+      document.getElementById('btn-lack-scratch').addEventListener('click', () => {
+        state.lackScratched = true;
+        setPressedGroup(['btn-lack-intact', 'btn-lack-scratch'], 'btn-lack-scratch');
+        setChapter(2, 500);
+        updateMetaUI();
+        flashStageTitle();
+      });
+
+      // Station 3: Passivierung
+      document.getElementById('btn-pass-intact').addEventListener('click', () => {
+        state.passMode = 'intact';
+        setPressedGroup(['btn-pass-intact', 'btn-pass-heal', 'btn-pass-cl'], 'btn-pass-intact');
+        setChapter(3, 500);
+        updateMetaUI();
+        flashStageTitle();
+      });
+      document.getElementById('btn-pass-heal').addEventListener('click', () => {
+        state.passMode = 'heal';
+        state.healStart = state.animClock;
+        setPressedGroup(['btn-pass-intact', 'btn-pass-heal', 'btn-pass-cl'], 'btn-pass-heal');
+        setChapter(3, 500);
+        updateMetaUI();
+        flashStageTitle();
+      });
+      document.getElementById('btn-pass-cl').addEventListener('click', () => {
+        state.passMode = 'chloride';
+        state.clStep = 1;
+        setPressedGroup(['btn-pass-intact', 'btn-pass-heal', 'btn-pass-cl'], 'btn-pass-cl');
+        setPressedGroup(['btn-cl-step1', 'btn-cl-step2', 'btn-cl-step3'], 'btn-cl-step1');
+        setChapter(3, 500);
+        updateMetaUI();
+        flashStageTitle();
+      });
+      [
+        { id: 'btn-cl-step1', step: 1 },
+        { id: 'btn-cl-step2', step: 2 },
+        { id: 'btn-cl-step3', step: 3 }
+      ].forEach(({ id, step }) => {
+        document.getElementById(id).addEventListener('click', () => {
+          state.passMode = 'chloride';
+          state.clStep = step;
+          setPressedGroup(['btn-cl-step1', 'btn-cl-step2', 'btn-cl-step3'], id);
+          setPressedGroup(['btn-pass-intact', 'btn-pass-heal', 'btn-pass-cl'], 'btn-pass-cl');
+          setChapter(3, 500);
+          updateMetaUI();
+          flashStageTitle();
+        });
+      });
+
+      // Station 4: Weißblech vs. Verzinken + Nebeneinander
+      ['btn-coat-sn', 'btn-coat-zn', 'btn-coat-both'].forEach((id) => {
+        document.getElementById(id).addEventListener('click', () => {
+          state.coatMode = id === 'btn-coat-sn' ? 'sn' : (id === 'btn-coat-zn' ? 'zn' : 'both');
+          setPressedGroup(['btn-coat-sn', 'btn-coat-zn', 'btn-coat-both'], id);
+          setChapter(4, 500);
+          updateMetaUI();
+          flashStageTitle();
+        });
+      });
+
+      const coatScratchBtn = document.getElementById('btn-coat-scratch');
+      coatScratchBtn.addEventListener('click', () => {
+        state.coatScratched = !state.coatScratched;
+        coatScratchBtn.setAttribute('aria-pressed', String(state.coatScratched));
+        coatScratchBtn.textContent = state.coatScratched ? 'Kratzer aktiv' : 'Schicht intakt';
+        setChapter(4, 500);
+        updateMetaUI();
+        flashStageTitle();
+      });
+
+      // Station 5: Opferanode
+      document.getElementById('btn-anode-on').addEventListener('click', () => {
+        state.anodeConnected = true;
+        setPressedGroup(['btn-anode-on', 'btn-anode-off'], 'btn-anode-on');
+        setChapter(5, 500);
+        updateMetaUI();
+        flashStageTitle();
+      });
+      document.getElementById('btn-anode-off').addEventListener('click', () => {
+        state.anodeConnected = false;
+        setPressedGroup(['btn-anode-on', 'btn-anode-off'], 'btn-anode-off');
+        setChapter(5, 500);
+        updateMetaUI();
+        flashStageTitle();
+      });
+
+      // Station 6: Fremdstrom
+      document.getElementById('btn-iccp-on').addEventListener('click', () => {
+        state.iccpOn = true;
+        setPressedGroup(['btn-iccp-on', 'btn-iccp-off'], 'btn-iccp-on');
+        setChapter(6, 500);
+        updateMetaUI();
+        flashStageTitle();
+      });
+      document.getElementById('btn-iccp-off').addEventListener('click', () => {
+        state.iccpOn = false;
+        setPressedGroup(['btn-iccp-on', 'btn-iccp-off'], 'btn-iccp-off');
+        setChapter(6, 500);
+        updateMetaUI();
+        flashStageTitle();
+      });
+
+      // Zeitlupe & Pause
+      document.getElementById('slow-btn').addEventListener('click', (e) => {
+        state.slowMo = !state.slowMo;
+        e.currentTarget.setAttribute('aria-pressed', String(state.slowMo));
+      });
+      document.getElementById('pause-btn').addEventListener('click', (e) => {
+        state.paused = !state.paused;
+        e.currentTarget.setAttribute('aria-pressed', String(state.paused));
+        e.currentTarget.textContent = state.paused ? 'Weiter' : 'Pause';
+      });
+
+      // Abschnitt 8: Transfer-Check
+      const QUIZ = [
+        {
+          title: 'Fall 1: Eine verbeulte Konservendose aus Weißblech (Zinn auf Eisen) liegt im feuchten Keller.',
+          context: 'Gegeben: E°(Sn / Sn²⁺) = −0,14 V · E°(Fe / Fe²⁺) = −0,44 V.',
+          options: [
+            {
+              label: 'Passivschutz versagt: Am Riss wird Eisen zur Anode (beschleunigter Lochfraß).',
+              ok: true,
+              msg: 'Korrekt: Weil Zinn edler ist als Eisen, entsteht ein Lokalelement mit kleiner Eisen-Anode (Fe → Fe²⁺ + 2 e⁻) und großer Zinn-Kathode.'
+            },
+            {
+              label: 'Kathodischer Schutz: Zinn liefert Elektronen an das freiliegende Eisen.',
+              ok: false,
+              msg: 'Nicht ganz: Zinn hat das positivere Standardpotenzial (−0,14 V) und zieht daher Elektronen vom Eisen weg statt welche zu liefern.'
+            },
+            {
+              label: 'Selbstheilung: Zinn bildet an Luft sofort eine schützende Zinnoxidschicht über dem Eisen.',
+              ok: false,
+              msg: 'Falsch: Auf freiliegendem Eisen heilt keine Zinnschicht nach – dort greift unmittelbar der Elektrolyt an.'
+            }
+          ]
+        },
+        {
+          title: 'Fall 2: In einem stählernen Warmwasserspeicher steckt ein angeschlossener Magnesiumstab.',
+          context: 'Gegeben: E°(Mg / Mg²⁺) = −2,36 V · E°(Fe / Fe²⁺) = −0,44 V.',
+          options: [
+            {
+              label: 'Aktiver Schutz: Magnesium oxidiert als Opferanode; der Stahlkessel bleibt als Kathode geschützt.',
+              ok: true,
+              msg: 'Korrekt: Mg → Mg²⁺ + 2 e⁻ liefert Elektronen an den Stahl. Dort findet nur O₂ + 2 H₂O + 4 e⁻ → 4 OH⁻ statt; der Mg-Stab muss periodisch ersetzt werden.'
+            },
+            {
+              label: 'Passiver Schutz: Der Magnesiumstab überzieht den gesamten Innenkessel mit einer Magnesiumschicht.',
+              ok: false,
+              msg: 'Falsch: Magnesium scheidet sich nicht auf dem Stahl ab, sondern geht als Mg²⁺-Ion in Lösung.'
+            },
+            {
+              label: 'Fremdstromschutz: Der Magnesiumstab erzeugt eine Gleichspannung wie ein Netzteil.',
+              ok: false,
+              msg: 'Nicht ganz: Es liegt eine galvanische Zelle ohne äußere Spannungsquelle vor – der Antrieb kommt allein aus dem Potenzialunterschied zwischen Mg und Fe.'
+            }
+          ]
+        },
+        {
+          title: 'Fall 3: Ein Aluminium-Fensterrahmen wird leicht angekratzt – im Winter gelangt jedoch Streusalz (NaCl) darauf.',
+          context: 'Vergleiche trockene Luft mit salzhaltigem Schmelzwasser.',
+          options: [
+            {
+              label: 'An Luft heilt Al₂O₃ spontan nach; Cl⁻-Ionen aus dem Streusalz können diese Passivschicht jedoch lokal aufbrechen.',
+              ok: true,
+              msg: 'Korrekt: 4 Al + 3 O₂ → 2 Al₂O₃ verschließt den Kratzer an Luft; Chlorid-Ionen unterwandern jedoch die Oxidschicht und lösen Lochfraß aus.'
+            },
+            {
+              label: 'Aluminium rostet an Luft sofort durch, weil es sehr unedel ist; Streusalz bremst dies.',
+              ok: false,
+              msg: 'Umgekehrt: An sauberer Luft passiviert Al sofort; gerade Chlorid-Ionen fördern den lokalen Angriff.'
+            },
+            {
+              label: 'Aluminium bildet mit Eisen im Rahmen eine Opferanode.',
+              ok: false,
+              msg: 'Hier geht es um das Eigenverhalten von Aluminium gegenüber Luft und Chlorid-Ionen (Passivierung vs. Lochfraß).'
+            }
+          ]
+        },
+        {
+          title: 'Fall 4: Eine feuerverzinkte Autobahn-Leitplanke erhält durch Steinschlag einen schmalen Kratzer bis auf den Stahl.',
+          context: 'Gegeben: E°(Zn / Zn²⁺) = −0,76 V · E°(Fe / Fe²⁺) = −0,44 V.',
+          options: [
+            {
+              label: 'Übergang von passiv zu aktiv: Zink wird am Kratzer zur Anode und schützt das Eisen kathodisch.',
+              ok: true,
+              msg: 'Korrekt: Zn → Zn²⁺ + 2 e⁻ liefert Elektronen an das freiliegende Eisen. Das Eisen bleibt Kathode und rostet nicht.'
+            },
+            {
+              label: 'Wie bei Lack beginnt sofort Unterrostung unter der Zinkschicht.',
+              ok: false,
+              msg: 'Nur bei nichtmetallischen oder edleren Überzügen rostet das Eisen am Kratzer. Zink ist unedler als Eisen.'
+            },
+            {
+              label: 'Eisen opfert sich für den Zinküberzug, weil es das unedlere Metall ist.',
+              ok: false,
+              msg: 'Vergleiche die Standardpotenziale: −0,76 V (Zn) ist negativer als −0,44 V (Fe), also ist Zink das unedlere Metall.'
+            }
+          ]
+        }
+      ];
+
+      const answered = new Array(QUIZ.length).fill(false);
+
+      function updateScore() {
+        const count = answered.filter(Boolean).length;
+        document.getElementById('quiz-score').textContent = count + ' von ' + QUIZ.length + ' Fällen bearbeitet';
+      }
+
+      function buildQuiz() {
+        const list = document.getElementById('quiz-list');
+        list.innerHTML = '';
+        answered.fill(false);
+        updateScore();
+
+        QUIZ.forEach((item, qIdx) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'quiz-item';
+
+          const q = document.createElement('h3');
+          q.className = 'quiz-q';
+          q.textContent = item.title;
+          wrap.appendChild(q);
+
+          const ctxText = document.createElement('p');
+          ctxText.className = 'quiz-context';
+          ctxText.textContent = item.context;
+          wrap.appendChild(ctxText);
+
+          const optsWrap = document.createElement('div');
+          optsWrap.className = 'quiz-opts';
+
+          const fb = document.createElement('p');
+          fb.className = 'quiz-feedback';
+
+          item.options.forEach((opt) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'quiz-opt';
+            btn.textContent = opt.label;
+            btn.addEventListener('click', () => {
+              Array.from(optsWrap.children).forEach((sib) => {
+                sib.classList.remove('is-right', 'is-wrong');
+              });
+              btn.classList.add(opt.ok ? 'is-right' : 'is-wrong');
+              fb.className = 'quiz-feedback show ' + (opt.ok ? 'ok' : 'err');
+              fb.textContent = opt.msg;
+              answered[qIdx] = true;
+              updateScore();
+            });
+            optsWrap.appendChild(btn);
+          });
+
+          wrap.appendChild(optsWrap);
+          wrap.appendChild(fb);
+          list.appendChild(wrap);
+        });
+      }
+
+      document.getElementById('quiz-reset').addEventListener('click', buildQuiz);
+
+      buildQuiz();
+      updateStickyOffset();
+      updateMetaUI();
+      updateChapterFromScroll();
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>
